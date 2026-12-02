@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite Change Detection</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f6;
+  color: #1d2939;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #175cd3;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+h1 { text-align: center; font-size: 27px; }
+
+.panel {
+  background: white;
+  border: 1px solid #d6dde6;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+  border: 1px solid #b8c2cf;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.mode {
+  border: 1px solid #d6dde6;
+  border-radius: 9px;
+  padding: 16px;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.mode:has(input:checked) {
+  border-color: #175cd3;
+  background: #eff6ff;
+}
+
+.mode label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.mode input { width: auto; margin: 0; }
+
+.hint {
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #175cd3;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #98a2b3;
+  cursor: wait;
+}
+
+#msg {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.err {
+  color: #b42318;
+  font-weight: bold;
+}
+
+.success { color: #027a48; }
+
+#msg[hidden] { display: none; }
+[hidden] { display: none !important; }
+
+@media (max-width: 650px) {
+  .grid, .modes { grid-template-columns: 1fr; }
+  .panel { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <a class="back" href="/ui/new-comparison">&larr; Change source</a>
+
+  <h1>SATELLITE CHANGE DETECTION</h1>
+
+  <form id="f" class="panel" novalidate>
+
+    <div class="grid">
+      <label>
+        ULB
+        <input id="ulb" type="text" required
+               placeholder="e.g. Ranchi Municipal Corporation">
+      </label>
+
+      <label>
+        Ward
+        <input id="ward" type="text" required
+               placeholder="e.g. Ward 12">
+      </label>
+
+      <label>
+        Previous Year
+        <select id="by" required></select>
+      </label>
+
+      <label>
+        Current Year
+        <select id="ay" required></select>
+      </label>
+    </div>
+
+    <h3>Imagery source</h3>
+
+    <div class="modes">
+      <div class="mode">
+        <label>
+          <input type="radio" name="mode" value="upload" checked>
+          Upload Images
+        </label>
+        <p class="hint">Use your existing satellite images.</p>
+      </div>
+
+      <div class="mode">
+        <label>
+          <input type="radio" name="mode" value="earth_engine">
+          Google Earth Engine
+        </label>
+        <p class="hint">
+          Retrieve Sentinel-2 imagery for the selected location and years.
+        </p>
+      </div>
+
+      <div class="mode">
+        <label>
+          <input type="radio" name="mode" value="wayback">
+          Esri Wayback (HD)
+        </label>
+        <p class="hint">
+          Sharper imagery (about 0.5 - 1 m per pixel) for the selected location and years.
+        </p>
+      </div>
+    </div>
+
+    <!-- Existing image upload workflow -->
+    <section id="uploadSection">
+      <div class="grid">
+        <label>
+          Previous Satellite Image
+          <input type="file" id="bf"
+                 accept=".tif,.tiff,.jpg,.jpeg,.png,.ecw">
+        </label>
+
+        <label>
+          Current Satellite Image
+          <input type="file" id="af"
+                 accept=".tif,.tiff,.jpg,.jpeg,.png,.ecw">
+        </label>
+      </div>
+
+      <label>
+        Metres per pixel (optional, for JPG / PNG screenshots)
+        <input type="text" id="mpp" placeholder="e.g. 0.8">
+      </label>
+
+      <label>
+        Centre latitude, longitude (optional)
+        <input type="text" id="centre"
+               placeholder="e.g. 23.3441, 85.3096">
+      </label>
+
+      <p class="hint">
+        Upload mode uses the existing satellite detection endpoint.
+      </p>
+    </section>
+
+    <!-- Google Earth Engine workflow -->
+    <section id="earthSection" hidden>
+      <div class="grid">
+        <label>
+          Centre Latitude
+          <input type="number" id="latitude"
+                 min="-90" max="90" step="any"
+                 placeholder="e.g. 23.3441">
+        </label>
+
+        <label>
+          Centre Longitude
+          <input type="number" id="longitude"
+                 min="-180" max="180" step="any"
+                 placeholder="e.g. 85.3096">
+        </label>
+
+        <label>
+          Area (km, square side)
+          <input type="number" id="areaKm"
+                 min="0.3" max="10" step="any"
+                 value="3">
+        </label>
+
+        <label class="geeOnly">
+          Maximum Scene Cloud Percentage
+          <input type="number" id="cloud"
+                 min="0" max="100" step="1"
+                 value="60">
+        </label>
+
+        <label class="geeOnly">
+          Season (same season is used for both years)
+          <select id="season">
+            <option value="winter" selected>Winter (Nov - Feb): clearest sky, recommended</option>
+            <option value="summer">Summer (Mar - May): hot, many fallow fields</option>
+            <option value="postmonsoon">Post-monsoon (Oct - Nov)</option>
+            <option value="full_year">Whole year: mixes seasons, least reliable</option>
+          </select>
+        </label>
+
+        <label class="geeOnly">
+          Split result into parts
+          <select id="parts">
+            <option value="auto" selected>Auto (parts of about 0.6 km x 0.6 km)</option>
+            <option value="1">1 (no split)</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="9">9</option>
+            <option value="12">12</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="hint" id="wbHint" hidden>
+        Esri World Imagery Wayback, about 0.5 m per pixel where zoom 18 exists, otherwise about 1 m. The two years
+        are always compared at the same zoom, so the older year sets the sharpness. Use 0.5 - 2 km around the
+        ward centre (maximum 4 km). The year is the basemap release date, not the day the photo was taken, and two
+        years can show the same picture if nothing was re-photographed (you will get a message). Imagery: Esri,
+        Maxar, Earthstar Geographics. Check Esri's terms before using it officially.
+      </p>
+
+      <p class="hint" id="geeHint">
+        Sentinel-2 pixels are 10 m, so single houses cannot be seen. This mode
+        reports patches of about 800 m&sup2; or more where built-up land changed
+        (new colonies, large sheds, cleared plots). Use 3 km or more so the
+        detector has enough context. Each year uses its own winter (November of
+        the year before to February of the selected year). For individual buildings
+        use drone or high-resolution imagery instead.
+      </p>
+    </section>
+
+    <button type="submit" id="go">Run Satellite Comparison</button>
+    <div id="msg" aria-live="polite" role="status" hidden></div>
+
+  </form>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $('f');
+const msg = $('msg');
+const btn = $('go');
+
+const currentYear = new Date().getFullYear();
+
+for (const id of ['by', 'ay']) {
+  const select = $(id);
+  select.add(new Option('Select year', ''));
+
+  for (let year = currentYear; year >= 2015; year--) {
+    select.add(new Option(String(year), String(year)));
+  }
+}
+
+function mode() {
+  return document.querySelector('input[name="mode"]:checked').value;
+}
+
+function showMessage(message, type = 'error') {
+  msg.hidden = false;
+  msg.className = type === 'success' ? 'success' : 'err';
+  msg.textContent = message;
+}
+
+function clearMessage() {
+  msg.hidden = true;
+  msg.className = '';
+  msg.textContent = '';
+}
+
+function updateMode() {
+  const upload = mode() === 'upload';
+  const wb = mode() === 'wayback';
+
+  document.querySelectorAll('.geeOnly').forEach(el => { el.hidden = wb; });
+  $('wbHint').hidden = !wb;
+  $('geeHint').hidden = wb;
+  $('areaKm').max = wb ? '4' : '10';
+  $('areaKm').min = wb ? '0.2' : '0.3';
+
+  $('uploadSection').hidden = !upload;
+  $('earthSection').hidden = upload;
+
+  $('bf').required = upload;
+  $('af').required = upload;
+
+  $('latitude').required = !upload;
+  $('longitude').required = !upload;
+  $('areaKm').required = !upload;
+  $('cloud').required = !upload && !wb;
+  $('season').required = !upload && !wb;
+
+  btn.textContent = upload
+    ? 'Run Satellite Comparison'
+    : (wb ? 'Run Wayback HD Comparison' : 'Run Earth Engine Comparison');
+}
+
+document.querySelectorAll('input[name="mode"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    clearMessage();
+    if (mode() === 'wayback' && Number($('areaKm').value) > 4) $('areaKm').value = '1.5';
+    updateMode();
+  });
+});
+
+updateMode();
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  clearMessage();
+
+  if (!$('ulb').value.trim()) {
+    return showMessage('Please enter the ULB.');
+  }
+
+  if (!$('ward').value.trim()) {
+    return showMessage('Please enter the Ward.');
+  }
+
+  const beforeYear = Number($('by').value);
+  const afterYear = Number($('ay').value);
+
+  if (!$('by').value || !$('ay').value) {
+    return showMessage('Please select both years.');
+  }
+
+  if (afterYear <= beforeYear) {
+    return showMessage('Current Year must be later than Previous Year.');
+  }
+
+  const wayback = mode() === 'wayback';
+  const earthEngine = mode() !== 'upload';          // both online sources use latitude / longitude / area
+  const fd = new FormData();
+
+  if (earthEngine) {
+    const latText = $('latitude').value.trim();
+    const lonText = $('longitude').value.trim();
+
+    const latitude = Number(latText);
+    const longitude = Number(lonText);
+    const areaKm = Number($('areaKm').value);
+    const cloud = Number($('cloud').value);
+
+    if (!latText || !Number.isFinite(latitude) ||
+        latitude < -90 || latitude > 90) {
+      return showMessage('Latitude must be between -90 and 90.');
+    }
+
+    if (!lonText || !Number.isFinite(longitude) ||
+        longitude < -180 || longitude > 180) {
+      return showMessage('Longitude must be between -180 and 180.');
+    }
+
+    if (wayback && (!Number.isFinite(areaKm) || areaKm < 0.2 || areaKm > 4)) {
+      return showMessage('For Wayback HD the area must be between 0.2 and 4 km (1 - 2 km is recommended).');
+    }
+
+    if (!wayback && (!Number.isFinite(areaKm) || areaKm < 0.3 || areaKm > 10)) {
+      return showMessage('Area must be between 0.3 and 10 km (3 km or more is recommended).');
+    }
+
+    if (!wayback && (!Number.isInteger(cloud) || cloud < 0 || cloud > 100)) {
+      return showMessage('Cloud percentage must be an integer from 0 to 100.');
+    }
+
+    fd.append('latitude', String(latitude));
+    fd.append('longitude', String(longitude));
+    fd.append('before_year', String(beforeYear));
+    fd.append('after_year', String(afterYear));
+    fd.append('area_km', String(areaKm));
+    fd.append('cloud_percentage', String(cloud));
+    fd.append('season', $('season').value);
+    fd.append('parts', $('parts').value);
+    fd.append('ulb', $('ulb').value.trim());
+    fd.append('ward', $('ward').value.trim());
+
+  } else {
+    const beforeFile = $('bf').files[0];
+    const afterFile = $('af').files[0];
+
+    if (!beforeFile || !afterFile) {
+      return showMessage('Please select both satellite images.');
+    }
+
+    const mpp = $('mpp').value.trim();
+
+    if (mpp && (!Number.isFinite(Number(mpp)) || Number(mpp) <= 0)) {
+      return showMessage('Metres per pixel must be a number above 0.');
+    }
+
+    const centre = $('centre').value.trim();
+
+    if (centre) {
+      const coords = centre.split(',').map(value => value.trim());
+
+      if (
+        coords.length !== 2 ||
+        coords.some(value => value === '' || !Number.isFinite(Number(value))) ||
+        Number(coords[0]) < -90 || Number(coords[0]) > 90 ||
+        Number(coords[1]) < -180 || Number(coords[1]) > 180
+      ) {
+        return showMessage(
+          'Enter centre coordinates as latitude, longitude. Example: 23.3441, 85.3096'
+        );
+      }
+    }
+
+    fd.append('before', beforeFile);
+    fd.append('after', afterFile);
+    fd.append('sensor', 'satellite');
+    fd.append('ulb', $('ulb').value.trim());
+    fd.append('ward', $('ward').value.trim());
+    fd.append('before_year', String(beforeYear));
+    fd.append('after_year', String(afterYear));
+
+    if (mpp) fd.append('pixel_size_m', mpp);
+    if (centre) fd.append('centre', centre);
+  }
+
+  btn.disabled = true;
+  btn.textContent = earthEngine
+    ? 'Retrieving imagery and comparing...'
+    : 'Processing satellite images...';
+
+  showMessage(
+    wayback
+      ? 'Downloading HD imagery for both years and comparing. This can take a few minutes.'
+      : earthEngine
+        ? 'Retrieving satellite imagery and running comparison. This may take some time.'
+        : 'Processing the uploaded satellite images. Please wait.',
+    'success'
+  );
+
+  try {
+    const endpoint = wayback
+      ? '/detect-change-wayback'
+      : earthEngine
+        ? '/detect-change-gee'
+        : '/detect-change';
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: fd
+    });
+
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        'The server returned an invalid response. Check the FastAPI terminal.'
+      );
+    }
+
+    if (!response.ok) {
+      const detail = result.message ||
+        (typeof result.detail === 'string' ? result.detail : '') ||
+        (result.detail ? JSON.stringify(result.detail) : '') ||
+        result.error ||
+        'Comparison failed. Check the server logs.';
+
+      showMessage(detail);
+      return;
+    }
+
+    if (!result.run_id) {
+      showMessage(
+        'The server responded successfully but did not return a run ID.'
+      );
+      return;
+    }
+
+    showMessage('Comparison completed. Opening results...', 'success');
+
+    window.location.href =
+      '/ui/results?run=' + encodeURIComponent(result.run_id);
+
+  } catch (error) {
+    showMessage(
+      error.message ||
+      'Could not reach the server. Check that FastAPI is running.'
+    );
+  } finally {
+    btn.disabled = false;
+    updateMode();
+  }
+});
+</script>
+</body>
+</html>

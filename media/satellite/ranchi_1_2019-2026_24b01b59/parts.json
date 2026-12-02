@@ -1,0 +1,33 @@
+{
+  "grid": {
+    "rows": 1,
+    "cols": 1,
+    "mode": "single"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 2,
+      "demolished_area_m2": 3500.0,
+      "new_building_count": 1,
+      "new_building_area_m2": 5000.0,
+      "similar_percent": 94.7,
+      "comparison": "comparison.png",
+      "shapefile": "shapefile/changes.shp",
+      "shapefile_zip": "shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.374131,
+        "width": 1.0,
+        "height": 0.625869
+      },
+      "grid_size": {
+        "w": 300,
+        "h": 300
+      }
+    }
+  ]
+}

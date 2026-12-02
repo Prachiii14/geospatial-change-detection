@@ -1,0 +1,266 @@
+{
+  "status": "success",
+  "sensor": "satellite",
+  "building_model": "roof",
+  "confidence_method": "heuristic evidence score (change magnitude x directional consistency x alignment quality); not a calibrated probability",
+  "input_type": "georeferenced",
+  "notes": [
+    "The two images differ strongly in colour (different season or imagery), so roofs were found by colour (grey/white, not green or brown) instead of by edges.",
+    "2 blue-roof candidate(s) were found by colour (new or removed blue roofs)."
+  ],
+  "warnings": [
+    "Gemini review stopped (the remaining candidates use the normal detector only). Reason: _Quota: Gemini quota exhausted for model gemini-3.8-flash; normal detector fallback will be used."
+  ],
+  "gemini_verification": {
+    "enabled": false,
+    "model": "gemini-3.8-flash",
+    "max_candidates": 120,
+    "attempted": 3,
+    "checked": 0,
+    "rejected": 0,
+    "kept": 0,
+    "fallback_errors": 3,
+    "consecutive_errors": 3,
+    "skipped_limit": 0,
+    "status": "fallback_after_error",
+    "last_error": "_Quota: Gemini quota exhausted for model gemini-3.8-flash; normal detector fallback will be used.",
+    "decisions": [],
+    "requests": 0,
+    "cache_hits": 0,
+    "batch_size": 8,
+    "models_tried_order": [
+      "gemini-3.8-flash",
+      "gemini-3.7-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "batches": 3
+  },
+  "polygon_refine": {
+    "enabled": true,
+    "refined": 10,
+    "kept_rectangle": 10
+  },
+  "overlap": {
+    "overlap_fraction": 0.9912,
+    "overlap_area_m2": 987451.2,
+    "before_pixel_size_m": 1.099,
+    "after_pixel_size_m": 1.099
+  },
+  "coregistration_shift_px": [
+    0.09,
+    1.09
+  ],
+  "alignment": {
+    "method": "translation",
+    "score": 0.575,
+    "scores_tried": {
+      "none": 0.57,
+      "translation": 0.575,
+      "features": 0.568
+    },
+    "shift_px": [
+      0.09,
+      1.09
+    ],
+    "registration_note": "Feature registration is evaluated even when the initial edge score looks acceptable."
+  },
+  "pixel_size_m": 1.099,
+  "similar_percent": 42.2,
+  "different_percent": 57.8,
+  "demolished_count": 2,
+  "demolished_area_m2": 239.8,
+  "new_building_count": 18,
+  "new_building_area_m2": 3079.0,
+  "changes": [
+    {
+      "id": 15,
+      "change": "new_building",
+      "area_m2": 476.6,
+      "confidence": 0.61
+    },
+    {
+      "id": 6,
+      "change": "new_building",
+      "area_m2": 279.0,
+      "confidence": 0.61
+    },
+    {
+      "id": 4,
+      "change": "new_building",
+      "area_m2": 278.3,
+      "confidence": 0.61
+    },
+    {
+      "id": 7,
+      "change": "new_building",
+      "area_m2": 252.9,
+      "confidence": 0.61
+    },
+    {
+      "id": 1,
+      "change": "new_building",
+      "area_m2": 245.2,
+      "confidence": 0.61
+    },
+    {
+      "id": 20,
+      "change": "demolished",
+      "area_m2": 193.3,
+      "confidence": 0.38
+    },
+    {
+      "id": 11,
+      "change": "new_building",
+      "area_m2": 186.0,
+      "confidence": 0.61
+    },
+    {
+      "id": 17,
+      "change": "new_building",
+      "area_m2": 174.0,
+      "confidence": 0.61
+    },
+    {
+      "id": 13,
+      "change": "new_building",
+      "area_m2": 173.9,
+      "confidence": 0.61
+    },
+    {
+      "id": 3,
+      "change": "new_building",
+      "area_m2": 143.7,
+      "confidence": 0.61
+    },
+    {
+      "id": 2,
+      "change": "new_building",
+      "area_m2": 141.3,
+      "confidence": 0.61
+    },
+    {
+      "id": 10,
+      "change": "new_building",
+      "area_m2": 138.9,
+      "confidence": 0.61
+    },
+    {
+      "id": 14,
+      "change": "new_building",
+      "area_m2": 126.8,
+      "confidence": 0.61
+    },
+    {
+      "id": 12,
+      "change": "new_building",
+      "area_m2": 114.9,
+      "confidence": 0.61
+    },
+    {
+      "id": 5,
+      "change": "new_building",
+      "area_m2": 113.0,
+      "confidence": 0.61
+    },
+    {
+      "id": 16,
+      "change": "new_building",
+      "area_m2": 87.0,
+      "confidence": 0.61
+    },
+    {
+      "id": 18,
+      "change": "new_building",
+      "area_m2": 61.7,
+      "confidence": 0.59
+    },
+    {
+      "id": 19,
+      "change": "demolished",
+      "area_m2": 46.5,
+      "confidence": 0.38
+    },
+    {
+      "id": 8,
+      "change": "new_building",
+      "area_m2": 43.5,
+      "confidence": 0.61
+    },
+    {
+      "id": 9,
+      "change": "new_building",
+      "area_m2": 42.3,
+      "confidence": 0.61
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 113.0,
+      "similar_percent": 46.0,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": "parts/part_1/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_1/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 5,
+      "new_building_area_m2": 1087.5,
+      "similar_percent": 38.2,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": "parts/part_2/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_2/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 3,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 5,
+      "new_building_area_m2": 586.4,
+      "similar_percent": 44.0,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": "parts/part_3/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_3/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 2,
+      "demolished_area_m2": 239.8,
+      "new_building_count": 7,
+      "new_building_area_m2": 1292.1,
+      "similar_percent": 40.5,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": "parts/part_4/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_4/shapefile/changes_shapefile.zip"
+    }
+  ],
+  "files": {
+    "class_raster": "output/api_runs\\47bd5529\\change_class.tif",
+    "geojson": "output/api_runs\\47bd5529\\changes.geojson",
+    "shapefile": "output/api_runs\\47bd5529\\shapefile\\changes.shp",
+    "shapefile_zip": "output/api_runs\\47bd5529\\shapefile\\changes_shapefile.zip",
+    "difference": "output/api_runs\\47bd5529\\difference.png",
+    "overlay": "output/api_runs\\47bd5529\\overlay.png",
+    "montage": "output/api_runs\\47bd5529\\top_changes.png",
+    "comparison": "output/api_runs\\47bd5529\\comparison.png",
+    "parts_json": "output/api_runs\\47bd5529\\parts.json"
+  }
+}

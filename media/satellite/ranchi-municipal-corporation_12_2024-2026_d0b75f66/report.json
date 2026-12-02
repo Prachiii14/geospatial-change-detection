@@ -1,0 +1,469 @@
+{
+  "status": "success",
+  "sensor": "satellite",
+  "building_model": "roof",
+  "confidence_method": "heuristic evidence score (change magnitude x directional consistency x alignment quality); not a calibrated probability",
+  "input_type": "georeferenced",
+  "notes": [
+    "The two images differ strongly in colour (different season or imagery), so roofs were found by colour (grey/white, not green or brown) instead of by edges."
+  ],
+  "warnings": [],
+  "gemini_verification": {
+    "enabled": true,
+    "model": "gemini-3.8-flash",
+    "max_candidates": 120,
+    "attempted": 20,
+    "checked": 20,
+    "rejected": 4,
+    "kept": 16,
+    "fallback_errors": 0,
+    "consecutive_errors": 0,
+    "skipped_limit": 0,
+    "status": "working",
+    "last_error": null,
+    "decisions": [
+      {
+        "area_m2": 632.1,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.9,
+        "reason": "Vegetation and yard replaced by a new white building.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 74.0,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "New building roof constructed where bare ground/vegetation was.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 151.3,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "A new building extension/structure appears inside the outline.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 39.1,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.95,
+        "reason": "A new bright roofed building constructed on open ground.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 648.8,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.9,
+        "reason": "Construction on previously bare ground shows a new building.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 259.6,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.95,
+        "reason": "Large new building constructed on previously open land.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 75.6,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "A newly constructed building with pitched roof visible.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 156.6,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.9,
+        "reason": "New building constructed on previously vegetated empty plot.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 89.4,
+        "expected_change": "new_building",
+        "decision": "rejected",
+        "previous_has_building": true,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "Roof already present in previous image, partially visible under angle.",
+        "note": "building already existed on the previous date",
+        "reject_because": "building already existed on the previous date"
+      },
+      {
+        "area_m2": 136.8,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.75,
+        "reason": "New rooftop structure or extension constructed.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 420.2,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.8,
+        "reason": "New building roof constructed where there was mostly ground/vegetation.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 118.6,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "New building constructed next to a large blue roof.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 802.0,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.95,
+        "reason": "Corner of a large new building with blue roof overlaps cyan outline.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 251.9,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.8,
+        "reason": "Vegetation cleared and new building constructed.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 168.6,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.95,
+        "reason": "Large new building with blue roof built over previous vegetation.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 57.7,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.8,
+        "reason": "New roof constructed on the plot.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 66.1,
+        "expected_change": "new_building",
+        "decision": "rejected",
+        "previous_has_building": true,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.95,
+        "reason": "The building roof was already present in previous date, minimal structural change.",
+        "note": "building already existed on the previous date",
+        "reject_because": "building already existed on the previous date"
+      },
+      {
+        "area_m2": 65.2,
+        "expected_change": "new_building",
+        "decision": "rejected",
+        "previous_has_building": false,
+        "current_has_building": false,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "bare_ground",
+        "confidence": 0.9,
+        "reason": "Roadside dirt and vegetation, no building present.",
+        "note": "no building on the current date",
+        "reject_because": "no building on the current date"
+      },
+      {
+        "area_m2": 66.3,
+        "expected_change": "new_building",
+        "decision": "confirmed",
+        "previous_has_building": false,
+        "current_has_building": true,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "building_roof",
+        "confidence": 0.85,
+        "reason": "A newly constructed building roof is visible on the current date.",
+        "note": null,
+        "reject_because": null
+      },
+      {
+        "area_m2": 94.9,
+        "expected_change": "new_building",
+        "decision": "rejected",
+        "previous_has_building": false,
+        "current_has_building": false,
+        "previous_view": "clear",
+        "current_view": "clear",
+        "category": "bare_ground",
+        "confidence": 0.88,
+        "reason": "Bare ground and road shoulder, no building constructed.",
+        "note": "no building on the current date",
+        "reject_because": "no building on the current date"
+      }
+    ],
+    "requests": 3,
+    "cache_hits": 0,
+    "batch_size": 8,
+    "models_tried_order": [
+      "gemini-3.8-flash",
+      "gemini-3.7-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "models_used": [
+      "gemini-3.8-flash"
+    ],
+    "batches": 3
+  },
+  "polygon_refine": {
+    "enabled": true,
+    "refined": 7,
+    "kept_rectangle": 9,
+    "weak_refinement_rejected": 9
+  },
+  "overlap": {
+    "overlap_fraction": 0.9914,
+    "overlap_area_m2": 246712.7,
+    "before_pixel_size_m": 0.548,
+    "after_pixel_size_m": 0.548
+  },
+  "coregistration_shift_px": [
+    1.7,
+    -0.2
+  ],
+  "alignment": {
+    "method": "translation",
+    "score": 0.427,
+    "scores_tried": {
+      "none": 0.424,
+      "translation": 0.427
+    },
+    "shift_px": [
+      1.7,
+      -0.2
+    ],
+    "registration_note": "Feature registration is evaluated even when the initial edge score looks acceptable."
+  },
+  "pixel_size_m": 0.548,
+  "similar_percent": 49.3,
+  "different_percent": 50.7,
+  "demolished_count": 0,
+  "demolished_area_m2": 0,
+  "new_building_count": 7,
+  "new_building_area_m2": 1058.5,
+  "changes": [
+    {
+      "id": 1,
+      "change": "new_building",
+      "area_m2": 590.5,
+      "confidence": 0.4
+    },
+    {
+      "id": 2,
+      "change": "new_building",
+      "area_m2": 153.8,
+      "confidence": 0.4
+    },
+    {
+      "id": 4,
+      "change": "new_building",
+      "area_m2": 93.0,
+      "confidence": 0.4
+    },
+    {
+      "id": 5,
+      "change": "new_building",
+      "area_m2": 74.4,
+      "confidence": 0.39
+    },
+    {
+      "id": 7,
+      "change": "new_building",
+      "area_m2": 60.4,
+      "confidence": 0.35
+    },
+    {
+      "id": 3,
+      "change": "new_building",
+      "area_m2": 44.4,
+      "confidence": 0.4
+    },
+    {
+      "id": 6,
+      "change": "new_building",
+      "area_m2": 42.0,
+      "confidence": 0.37
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 590.5,
+      "similar_percent": 44.4,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": "parts/part_1/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_1/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 60.4,
+      "similar_percent": 40.4,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": "parts/part_2/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_2/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 3,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 44.4,
+      "similar_percent": 61.6,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": "parts/part_3/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_3/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 4,
+      "new_building_area_m2": 363.2,
+      "similar_percent": 51.0,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": "parts/part_4/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_4/shapefile/changes_shapefile.zip"
+    }
+  ],
+  "files": {
+    "class_raster": "output/api_runs\\d0b75f66\\change_class.tif",
+    "geojson": "output/api_runs\\d0b75f66\\changes.geojson",
+    "shapefile": "output/api_runs\\d0b75f66\\shapefile\\changes.shp",
+    "shapefile_zip": "output/api_runs\\d0b75f66\\shapefile\\changes_shapefile.zip",
+    "difference": "output/api_runs\\d0b75f66\\difference.png",
+    "overlay": "output/api_runs\\d0b75f66\\overlay.png",
+    "montage": "output/api_runs\\d0b75f66\\top_changes.png",
+    "comparison": "output/api_runs\\d0b75f66\\comparison.png",
+    "parts_json": "output/api_runs\\d0b75f66\\parts.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "Esri World Imagery Wayback",
+  "ulb": "Ranchi Municipal Corporation",
+  "ward": "12",
+  "before_year": 2018,
+  "after_year": 2026,
+  "sensor": "satellite",
+  "latitude": 23.3441,
+  "longitude": 85.3096,
+  "area_km": 1.0,
+  "pixel_size_m": 1.097,
+  "before_release": "2018-02-23",
+  "after_release": "2026-02-26",
+  "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery Wayback)"
+}

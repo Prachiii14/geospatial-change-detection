@@ -1,0 +1,473 @@
+{
+  "status": "success",
+  "sensor": "satellite",
+  "building_model": "spectral_index",
+  "confidence_method": "heuristic: mean change score of the region (robust z-score); not a calibrated probability",
+  "input_type": "georeferenced",
+  "notes": [
+    "Sentinel-2 pixels are 10 m. Individual houses cannot be seen; the polygons mark patches of at least 800 m2 where the built-up signal changed (new colonies, large sheds, cleared plots).",
+    "Bare / fallow land and built-up land look similar at this resolution, so check every polygon on the ground or on high-resolution imagery before using it."
+  ],
+  "warnings": [],
+  "gemini_verification": {
+    "enabled": false,
+    "status": "skipped",
+    "reason": "Not used for 10 m imagery: a house is smaller than one pixel, so a visual check is a guess."
+  },
+  "polygon_refine": {
+    "enabled": false,
+    "refined": 0,
+    "kept_rectangle": 0
+  },
+  "overlap": {
+    "overlap_fraction": 1.0,
+    "overlap_area_m2": 9000000.0,
+    "before_pixel_size_m": 10.0,
+    "after_pixel_size_m": 10.0
+  },
+  "coregistration_shift_px": [
+    0.0,
+    0.0
+  ],
+  "alignment": {
+    "method": "none (both images share one Earth Engine grid)",
+    "score": null
+  },
+  "spectral": {
+    "thresholds": {
+      "z_low": 2.5,
+      "z_high": 5.0,
+      "min_mean_z": 4.5,
+      "veg_ndvi_max": 0.35,
+      "water_mndwi_max": 0.1,
+      "min_area_m2": 800.0,
+      "max_area_m2": 250000.0,
+      "min_valid_obs": 2
+    },
+    "sigma": {
+      "built": 0.0931,
+      "veg": 0.0631,
+      "swir": 0.0277
+    },
+    "median_offset": {
+      "built": -0.0445,
+      "veg": -0.0107,
+      "swir": -0.017
+    },
+    "image_size_px": [
+      300,
+      300
+    ]
+  },
+  "pixel_size_m": 10.0,
+  "similar_percent": 96.1,
+  "different_percent": 3.9,
+  "demolished_count": 1,
+  "demolished_area_m2": 4600.0,
+  "new_building_count": 3,
+  "new_building_area_m2": 11500.0,
+  "changes": [
+    {
+      "id": 1,
+      "change": "new_building",
+      "area_m2": 5900.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 2,
+      "change": "demolished",
+      "area_m2": 4600.0,
+      "confidence": 0.39
+    },
+    {
+      "id": 3,
+      "change": "new_building",
+      "area_m2": 3800.0,
+      "confidence": 0.38
+    },
+    {
+      "id": 4,
+      "change": "new_building",
+      "area_m2": 1800.0,
+      "confidence": 0.42
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 3,
+      "row": 1,
+      "col": 3,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 5,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 99.7,
+      "comparison": "parts/part_5/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 6,
+      "row": 2,
+      "col": 3,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_6/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 7,
+      "row": 3,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_7/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 8,
+      "row": 3,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 2,
+      "new_building_area_m2": 7700.0,
+      "similar_percent": 99.4,
+      "comparison": "parts/part_8/comparison.png",
+      "shapefile": "parts/part_8/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_8/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 9,
+      "row": 3,
+      "col": 3,
+      "no_data": false,
+      "demolished_count": 1,
+      "demolished_area_m2": 4600.0,
+      "new_building_count": 1,
+      "new_building_area_m2": 3800.0,
+      "similar_percent": 99.3,
+      "comparison": "parts/part_9/comparison.png",
+      "shapefile": "parts/part_9/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_9/shapefile/changes_shapefile.zip"
+    }
+  ],
+  "files": {
+    "class_raster": "output/api_runs\\8732e3e8\\change_class.tif",
+    "geojson": "output/api_runs\\8732e3e8\\changes.geojson",
+    "shapefile": "output/api_runs\\8732e3e8\\shapefile\\changes.shp",
+    "shapefile_zip": "output/api_runs\\8732e3e8\\shapefile\\changes_shapefile.zip",
+    "difference": "output/api_runs\\8732e3e8\\difference.png",
+    "overlay": "output/api_runs\\8732e3e8\\overlay.png",
+    "montage": "output/api_runs\\8732e3e8\\top_changes.png",
+    "comparison": "output/api_runs\\8732e3e8\\comparison.png",
+    "parts_json": "output\\api_runs\\8732e3e8\\parts.json"
+  },
+  "adaptive_parts": {
+    "rows": 3,
+    "cols": 3,
+    "count": 9,
+    "target_m": 700.0,
+    "max_parts": 36
+  },
+  "run_id": "8732e3e8",
+  "meta": {
+    "source": "Google Earth Engine",
+    "dataset": "COPERNICUS/S2_SR_HARMONIZED",
+    "ulb": "khunti",
+    "ward": "1",
+    "before_year": 2019,
+    "after_year": 2026,
+    "sensor": "satellite",
+    "latitude": 23.072,
+    "longitude": 85.2802,
+    "area_km": 3.0,
+    "cloud_percentage": 60.0,
+    "pixel_size_m": 10.0,
+    "season": "winter",
+    "before_window": {
+      "start": "2018-11-01",
+      "end_exclusive": "2019-03-01",
+      "label": "winter 2019",
+      "incomplete": false
+    },
+    "after_window": {
+      "start": "2025-11-01",
+      "end_exclusive": "2026-03-01",
+      "label": "winter 2026",
+      "incomplete": false
+    },
+    "before_scenes": 20,
+    "after_scenes": 29,
+    "before_download": {
+      "status": "success",
+      "year": 2019,
+      "season": "winter",
+      "window": {
+        "start": "2018-11-01",
+        "end_exclusive": "2019-03-01",
+        "label": "winter 2019",
+        "incomplete": false
+      },
+      "image_count": 20,
+      "crs": "EPSG:32645",
+      "utm_box": [
+        322330,
+        2551030,
+        325330,
+        2554030
+      ],
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "N"
+      ],
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+      "file_size_bytes": 741620,
+      "tile_metadata": {
+        "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+        "tile_count": 1,
+        "tile_rows": 1,
+        "tile_cols": 1,
+        "tile_size_m": 4000,
+        "pixel_size_m": 10,
+        "crs": "EPSG:32645",
+        "width": 300,
+        "height": 300,
+        "band_count": 6,
+        "file_size_bytes": 741620,
+        "bounds": [
+          322330.0,
+          2551030.0,
+          325330.0,
+          2554030.0
+        ]
+      },
+      "warnings": [],
+      "message": "Sentinel-2 composite downloaded locally using tiled download."
+    },
+    "after_download": {
+      "status": "success",
+      "year": 2026,
+      "season": "winter",
+      "window": {
+        "start": "2025-11-01",
+        "end_exclusive": "2026-03-01",
+        "label": "winter 2026",
+        "incomplete": false
+      },
+      "image_count": 29,
+      "crs": "EPSG:32645",
+      "utm_box": [
+        322330,
+        2551030,
+        325330,
+        2554030
+      ],
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "N"
+      ],
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+      "file_size_bytes": 744697,
+      "tile_metadata": {
+        "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+        "tile_count": 1,
+        "tile_rows": 1,
+        "tile_cols": 1,
+        "tile_size_m": 4000,
+        "pixel_size_m": 10,
+        "crs": "EPSG:32645",
+        "width": 300,
+        "height": 300,
+        "band_count": 6,
+        "file_size_bytes": 744697,
+        "bounds": [
+          322330.0,
+          2551030.0,
+          325330.0,
+          2554030.0
+        ]
+      },
+      "warnings": [],
+      "message": "Sentinel-2 composite downloaded locally using tiled download."
+    }
+  },
+  "gee_downloads": {
+    "before": {
+      "status": "success",
+      "year": 2019,
+      "season": "winter",
+      "window": {
+        "start": "2018-11-01",
+        "end_exclusive": "2019-03-01",
+        "label": "winter 2019",
+        "incomplete": false
+      },
+      "image_count": 20,
+      "crs": "EPSG:32645",
+      "utm_box": [
+        322330,
+        2551030,
+        325330,
+        2554030
+      ],
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "N"
+      ],
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+      "file_size_bytes": 741620,
+      "tile_metadata": {
+        "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+        "tile_count": 1,
+        "tile_rows": 1,
+        "tile_cols": 1,
+        "tile_size_m": 4000,
+        "pixel_size_m": 10,
+        "crs": "EPSG:32645",
+        "width": 300,
+        "height": 300,
+        "band_count": 6,
+        "file_size_bytes": 741620,
+        "bounds": [
+          322330.0,
+          2551030.0,
+          325330.0,
+          2554030.0
+        ]
+      },
+      "warnings": [],
+      "message": "Sentinel-2 composite downloaded locally using tiled download."
+    },
+    "after": {
+      "status": "success",
+      "year": 2026,
+      "season": "winter",
+      "window": {
+        "start": "2025-11-01",
+        "end_exclusive": "2026-03-01",
+        "label": "winter 2026",
+        "incomplete": false
+      },
+      "image_count": 29,
+      "crs": "EPSG:32645",
+      "utm_box": [
+        322330,
+        2551030,
+        325330,
+        2554030
+      ],
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B8",
+        "B11",
+        "N"
+      ],
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+      "file_size_bytes": 744697,
+      "tile_metadata": {
+        "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+        "tile_count": 1,
+        "tile_rows": 1,
+        "tile_cols": 1,
+        "tile_size_m": 4000,
+        "pixel_size_m": 10,
+        "crs": "EPSG:32645",
+        "width": 300,
+        "height": 300,
+        "band_count": 6,
+        "file_size_bytes": 744697,
+        "bounds": [
+          322330.0,
+          2551030.0,
+          325330.0,
+          2554030.0
+        ]
+      },
+      "warnings": [],
+      "message": "Sentinel-2 composite downloaded locally using tiled download."
+    }
+  }
+}

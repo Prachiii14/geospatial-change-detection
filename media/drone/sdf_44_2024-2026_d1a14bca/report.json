@@ -1,0 +1,1137 @@
+{
+  "status": "success",
+  "sensor": "drone",
+  "building_model": "roof",
+  "confidence_method": "heuristic evidence score (change magnitude x directional consistency x alignment quality); not a calibrated probability",
+  "input_type": "screenshots",
+  "notes": [
+    "Screenshots: the pixel size was guessed as 0.8 m, so areas in m2 are only approximate. Give the real metres-per-pixel (from the scale bar) for better results.",
+    "The two images differ strongly in colour (different season or imagery), so roofs were found by colour (grey/white, not green or brown) instead of by edges."
+  ],
+  "warnings": [],
+  "overlap": {
+    "overlap_fraction": 0.9839,
+    "overlap_area_m2": 574537.0,
+    "before_pixel_size_m": 0.8,
+    "after_pixel_size_m": 0.8
+  },
+  "coregistration_shift_px": [
+    -0.75,
+    -0.53
+  ],
+  "alignment": {
+    "method": "translation",
+    "score": 0.547,
+    "scores_tried": {
+      "none": 0.551,
+      "translation": 0.547,
+      "features": 0.551
+    },
+    "shift_px": [
+      -0.75,
+      -0.53
+    ]
+  },
+  "pixel_size_m": 0.8,
+  "similar_percent": 42.7,
+  "different_percent": 57.3,
+  "demolished_count": 109,
+  "demolished_area_m2": 11098.9,
+  "new_building_count": 57,
+  "new_building_area_m2": 3999.3,
+  "changes": [
+    {
+      "id": 22,
+      "change": "demolished",
+      "area_m2": 944.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 95,
+      "change": "new_building",
+      "area_m2": 744.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 81,
+      "change": "demolished",
+      "area_m2": 474.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 5,
+      "change": "demolished",
+      "area_m2": 470.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 144,
+      "change": "demolished",
+      "area_m2": 460.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 39,
+      "change": "demolished",
+      "area_m2": 459.5,
+      "confidence": 0.57
+    },
+    {
+      "id": 61,
+      "change": "demolished",
+      "area_m2": 428.8,
+      "confidence": 0.53
+    },
+    {
+      "id": 150,
+      "change": "demolished",
+      "area_m2": 419.8,
+      "confidence": 0.51
+    },
+    {
+      "id": 120,
+      "change": "demolished",
+      "area_m2": 271.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 104,
+      "change": "demolished",
+      "area_m2": 265.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 79,
+      "change": "demolished",
+      "area_m2": 264.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 121,
+      "change": "demolished",
+      "area_m2": 263.7,
+      "confidence": 0.54
+    },
+    {
+      "id": 152,
+      "change": "demolished",
+      "area_m2": 259.2,
+      "confidence": 0.52
+    },
+    {
+      "id": 12,
+      "change": "demolished",
+      "area_m2": 231.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 53,
+      "change": "demolished",
+      "area_m2": 206.7,
+      "confidence": 0.57
+    },
+    {
+      "id": 87,
+      "change": "demolished",
+      "area_m2": 189.4,
+      "confidence": 0.53
+    },
+    {
+      "id": 146,
+      "change": "demolished",
+      "area_m2": 186.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 11,
+      "change": "demolished",
+      "area_m2": 183.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 135,
+      "change": "new_building",
+      "area_m2": 172.8,
+      "confidence": 0.52
+    },
+    {
+      "id": 153,
+      "change": "demolished",
+      "area_m2": 170.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 86,
+      "change": "new_building",
+      "area_m2": 167.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 116,
+      "change": "new_building",
+      "area_m2": 162.6,
+      "confidence": 0.53
+    },
+    {
+      "id": 129,
+      "change": "demolished",
+      "area_m2": 158.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 105,
+      "change": "demolished",
+      "area_m2": 157.4,
+      "confidence": 0.52
+    },
+    {
+      "id": 16,
+      "change": "new_building",
+      "area_m2": 149.1,
+      "confidence": 0.52
+    },
+    {
+      "id": 74,
+      "change": "new_building",
+      "area_m2": 138.2,
+      "confidence": 0.55
+    },
+    {
+      "id": 125,
+      "change": "demolished",
+      "area_m2": 125.4,
+      "confidence": 0.55
+    },
+    {
+      "id": 111,
+      "change": "demolished",
+      "area_m2": 121.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 35,
+      "change": "demolished",
+      "area_m2": 117.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 163,
+      "change": "new_building",
+      "area_m2": 117.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 73,
+      "change": "demolished",
+      "area_m2": 116.5,
+      "confidence": 0.57
+    },
+    {
+      "id": 31,
+      "change": "demolished",
+      "area_m2": 109.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 106,
+      "change": "demolished",
+      "area_m2": 107.5,
+      "confidence": 0.53
+    },
+    {
+      "id": 109,
+      "change": "new_building",
+      "area_m2": 107.5,
+      "confidence": 0.49
+    },
+    {
+      "id": 112,
+      "change": "new_building",
+      "area_m2": 106.2,
+      "confidence": 0.49
+    },
+    {
+      "id": 64,
+      "change": "demolished",
+      "area_m2": 105.6,
+      "confidence": 0.54
+    },
+    {
+      "id": 69,
+      "change": "demolished",
+      "area_m2": 105.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 136,
+      "change": "demolished",
+      "area_m2": 104.3,
+      "confidence": 0.53
+    },
+    {
+      "id": 66,
+      "change": "new_building",
+      "area_m2": 102.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 90,
+      "change": "demolished",
+      "area_m2": 101.1,
+      "confidence": 0.56
+    },
+    {
+      "id": 138,
+      "change": "demolished",
+      "area_m2": 101.1,
+      "confidence": 0.52
+    },
+    {
+      "id": 75,
+      "change": "demolished",
+      "area_m2": 100.5,
+      "confidence": 0.48
+    },
+    {
+      "id": 139,
+      "change": "demolished",
+      "area_m2": 95.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 160,
+      "change": "new_building",
+      "area_m2": 92.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 114,
+      "change": "new_building",
+      "area_m2": 91.5,
+      "confidence": 0.51
+    },
+    {
+      "id": 28,
+      "change": "demolished",
+      "area_m2": 90.2,
+      "confidence": 0.52
+    },
+    {
+      "id": 33,
+      "change": "demolished",
+      "area_m2": 90.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 117,
+      "change": "demolished",
+      "area_m2": 88.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 94,
+      "change": "new_building",
+      "area_m2": 87.0,
+      "confidence": 0.52
+    },
+    {
+      "id": 58,
+      "change": "new_building",
+      "area_m2": 81.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 25,
+      "change": "demolished",
+      "area_m2": 81.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 9,
+      "change": "demolished",
+      "area_m2": 80.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 101,
+      "change": "demolished",
+      "area_m2": 78.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 13,
+      "change": "demolished",
+      "area_m2": 76.2,
+      "confidence": 0.52
+    },
+    {
+      "id": 156,
+      "change": "demolished",
+      "area_m2": 76.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 21,
+      "change": "new_building",
+      "area_m2": 74.9,
+      "confidence": 0.55
+    },
+    {
+      "id": 122,
+      "change": "demolished",
+      "area_m2": 74.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 44,
+      "change": "demolished",
+      "area_m2": 71.7,
+      "confidence": 0.49
+    },
+    {
+      "id": 46,
+      "change": "demolished",
+      "area_m2": 71.7,
+      "confidence": 0.52
+    },
+    {
+      "id": 140,
+      "change": "demolished",
+      "area_m2": 71.7,
+      "confidence": 0.57
+    },
+    {
+      "id": 48,
+      "change": "demolished",
+      "area_m2": 71.0,
+      "confidence": 0.49
+    },
+    {
+      "id": 131,
+      "change": "new_building",
+      "area_m2": 71.0,
+      "confidence": 0.53
+    },
+    {
+      "id": 52,
+      "change": "demolished",
+      "area_m2": 69.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 133,
+      "change": "demolished",
+      "area_m2": 69.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 164,
+      "change": "new_building",
+      "area_m2": 69.1,
+      "confidence": 0.49
+    },
+    {
+      "id": 62,
+      "change": "new_building",
+      "area_m2": 67.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 123,
+      "change": "new_building",
+      "area_m2": 66.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 47,
+      "change": "demolished",
+      "area_m2": 64.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 99,
+      "change": "demolished",
+      "area_m2": 64.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 119,
+      "change": "demolished",
+      "area_m2": 62.7,
+      "confidence": 0.57
+    },
+    {
+      "id": 68,
+      "change": "demolished",
+      "area_m2": 60.8,
+      "confidence": 0.55
+    },
+    {
+      "id": 157,
+      "change": "demolished",
+      "area_m2": 60.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 103,
+      "change": "new_building",
+      "area_m2": 60.2,
+      "confidence": 0.55
+    },
+    {
+      "id": 30,
+      "change": "new_building",
+      "area_m2": 58.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 70,
+      "change": "new_building",
+      "area_m2": 57.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 161,
+      "change": "new_building",
+      "area_m2": 55.7,
+      "confidence": 0.54
+    },
+    {
+      "id": 20,
+      "change": "demolished",
+      "area_m2": 54.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 49,
+      "change": "new_building",
+      "area_m2": 54.4,
+      "confidence": 0.56
+    },
+    {
+      "id": 100,
+      "change": "new_building",
+      "area_m2": 54.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 72,
+      "change": "new_building",
+      "area_m2": 53.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 151,
+      "change": "demolished",
+      "area_m2": 52.5,
+      "confidence": 0.48
+    },
+    {
+      "id": 80,
+      "change": "demolished",
+      "area_m2": 51.2,
+      "confidence": 0.51
+    },
+    {
+      "id": 115,
+      "change": "demolished",
+      "area_m2": 51.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 165,
+      "change": "new_building",
+      "area_m2": 51.2,
+      "confidence": 0.51
+    },
+    {
+      "id": 84,
+      "change": "new_building",
+      "area_m2": 49.9,
+      "confidence": 0.54
+    },
+    {
+      "id": 124,
+      "change": "new_building",
+      "area_m2": 49.9,
+      "confidence": 0.54
+    },
+    {
+      "id": 154,
+      "change": "new_building",
+      "area_m2": 49.3,
+      "confidence": 0.53
+    },
+    {
+      "id": 34,
+      "change": "demolished",
+      "area_m2": 48.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 143,
+      "change": "demolished",
+      "area_m2": 48.6,
+      "confidence": 0.51
+    },
+    {
+      "id": 130,
+      "change": "demolished",
+      "area_m2": 44.8,
+      "confidence": 0.5
+    },
+    {
+      "id": 132,
+      "change": "demolished",
+      "area_m2": 44.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 158,
+      "change": "demolished",
+      "area_m2": 44.2,
+      "confidence": 0.53
+    },
+    {
+      "id": 24,
+      "change": "demolished",
+      "area_m2": 43.5,
+      "confidence": 0.5
+    },
+    {
+      "id": 88,
+      "change": "new_building",
+      "area_m2": 43.5,
+      "confidence": 0.57
+    },
+    {
+      "id": 1,
+      "change": "demolished",
+      "area_m2": 42.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 14,
+      "change": "demolished",
+      "area_m2": 42.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 77,
+      "change": "demolished",
+      "area_m2": 42.9,
+      "confidence": 0.57
+    },
+    {
+      "id": 89,
+      "change": "demolished",
+      "area_m2": 42.2,
+      "confidence": 0.52
+    },
+    {
+      "id": 3,
+      "change": "demolished",
+      "area_m2": 41.6,
+      "confidence": 0.55
+    },
+    {
+      "id": 149,
+      "change": "new_building",
+      "area_m2": 41.6,
+      "confidence": 0.53
+    },
+    {
+      "id": 76,
+      "change": "new_building",
+      "area_m2": 41.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 96,
+      "change": "new_building",
+      "area_m2": 41.0,
+      "confidence": 0.53
+    },
+    {
+      "id": 59,
+      "change": "demolished",
+      "area_m2": 40.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 71,
+      "change": "new_building",
+      "area_m2": 40.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 45,
+      "change": "demolished",
+      "area_m2": 39.7,
+      "confidence": 0.5
+    },
+    {
+      "id": 159,
+      "change": "demolished",
+      "area_m2": 39.7,
+      "confidence": 0.57
+    },
+    {
+      "id": 40,
+      "change": "demolished",
+      "area_m2": 37.8,
+      "confidence": 0.54
+    },
+    {
+      "id": 113,
+      "change": "demolished",
+      "area_m2": 37.1,
+      "confidence": 0.55
+    },
+    {
+      "id": 141,
+      "change": "demolished",
+      "area_m2": 37.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 147,
+      "change": "demolished",
+      "area_m2": 37.1,
+      "confidence": 0.51
+    },
+    {
+      "id": 91,
+      "change": "new_building",
+      "area_m2": 36.5,
+      "confidence": 0.57
+    },
+    {
+      "id": 85,
+      "change": "new_building",
+      "area_m2": 35.8,
+      "confidence": 0.53
+    },
+    {
+      "id": 51,
+      "change": "demolished",
+      "area_m2": 34.6,
+      "confidence": 0.49
+    },
+    {
+      "id": 57,
+      "change": "demolished",
+      "area_m2": 34.6,
+      "confidence": 0.52
+    },
+    {
+      "id": 43,
+      "change": "demolished",
+      "area_m2": 33.3,
+      "confidence": 0.52
+    },
+    {
+      "id": 2,
+      "change": "demolished",
+      "area_m2": 32.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 4,
+      "change": "demolished",
+      "area_m2": 32.6,
+      "confidence": 0.48
+    },
+    {
+      "id": 38,
+      "change": "demolished",
+      "area_m2": 32.6,
+      "confidence": 0.48
+    },
+    {
+      "id": 63,
+      "change": "demolished",
+      "area_m2": 32.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 128,
+      "change": "new_building",
+      "area_m2": 32.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 166,
+      "change": "demolished",
+      "area_m2": 30.7,
+      "confidence": 0.57
+    },
+    {
+      "id": 23,
+      "change": "demolished",
+      "area_m2": 30.1,
+      "confidence": 0.53
+    },
+    {
+      "id": 118,
+      "change": "new_building",
+      "area_m2": 30.1,
+      "confidence": 0.52
+    },
+    {
+      "id": 162,
+      "change": "new_building",
+      "area_m2": 30.1,
+      "confidence": 0.54
+    },
+    {
+      "id": 36,
+      "change": "demolished",
+      "area_m2": 28.8,
+      "confidence": 0.57
+    },
+    {
+      "id": 92,
+      "change": "new_building",
+      "area_m2": 28.8,
+      "confidence": 0.52
+    },
+    {
+      "id": 145,
+      "change": "demolished",
+      "area_m2": 25.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 82,
+      "change": "new_building",
+      "area_m2": 25.0,
+      "confidence": 0.53
+    },
+    {
+      "id": 127,
+      "change": "new_building",
+      "area_m2": 25.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 29,
+      "change": "demolished",
+      "area_m2": 23.7,
+      "confidence": 0.49
+    },
+    {
+      "id": 97,
+      "change": "new_building",
+      "area_m2": 23.7,
+      "confidence": 0.52
+    },
+    {
+      "id": 102,
+      "change": "demolished",
+      "area_m2": 23.7,
+      "confidence": 0.51
+    },
+    {
+      "id": 93,
+      "change": "new_building",
+      "area_m2": 23.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 107,
+      "change": "new_building",
+      "area_m2": 23.0,
+      "confidence": 0.5
+    },
+    {
+      "id": 6,
+      "change": "demolished",
+      "area_m2": 22.4,
+      "confidence": 0.48
+    },
+    {
+      "id": 142,
+      "change": "new_building",
+      "area_m2": 22.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 148,
+      "change": "new_building",
+      "area_m2": 22.4,
+      "confidence": 0.51
+    },
+    {
+      "id": 41,
+      "change": "demolished",
+      "area_m2": 21.1,
+      "confidence": 0.52
+    },
+    {
+      "id": 50,
+      "change": "demolished",
+      "area_m2": 21.1,
+      "confidence": 0.43
+    },
+    {
+      "id": 55,
+      "change": "demolished",
+      "area_m2": 21.1,
+      "confidence": 0.46
+    },
+    {
+      "id": 67,
+      "change": "demolished",
+      "area_m2": 21.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 98,
+      "change": "new_building",
+      "area_m2": 21.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 137,
+      "change": "demolished",
+      "area_m2": 21.1,
+      "confidence": 0.57
+    },
+    {
+      "id": 155,
+      "change": "new_building",
+      "area_m2": 21.1,
+      "confidence": 0.45
+    },
+    {
+      "id": 78,
+      "change": "demolished",
+      "area_m2": 20.5,
+      "confidence": 0.52
+    },
+    {
+      "id": 83,
+      "change": "new_building",
+      "area_m2": 20.5,
+      "confidence": 0.57
+    },
+    {
+      "id": 7,
+      "change": "demolished",
+      "area_m2": 19.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 10,
+      "change": "new_building",
+      "area_m2": 19.2,
+      "confidence": 0.57
+    },
+    {
+      "id": 19,
+      "change": "demolished",
+      "area_m2": 19.2,
+      "confidence": 0.55
+    },
+    {
+      "id": 134,
+      "change": "new_building",
+      "area_m2": 19.2,
+      "confidence": 0.48
+    },
+    {
+      "id": 15,
+      "change": "demolished",
+      "area_m2": 18.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 54,
+      "change": "demolished",
+      "area_m2": 18.6,
+      "confidence": 0.53
+    },
+    {
+      "id": 65,
+      "change": "new_building",
+      "area_m2": 18.6,
+      "confidence": 0.57
+    },
+    {
+      "id": 17,
+      "change": "demolished",
+      "area_m2": 17.9,
+      "confidence": 0.56
+    },
+    {
+      "id": 108,
+      "change": "new_building",
+      "area_m2": 17.9,
+      "confidence": 0.55
+    },
+    {
+      "id": 18,
+      "change": "demolished",
+      "area_m2": 17.3,
+      "confidence": 0.56
+    },
+    {
+      "id": 32,
+      "change": "demolished",
+      "area_m2": 17.3,
+      "confidence": 0.44
+    },
+    {
+      "id": 56,
+      "change": "new_building",
+      "area_m2": 17.3,
+      "confidence": 0.57
+    },
+    {
+      "id": 60,
+      "change": "demolished",
+      "area_m2": 17.3,
+      "confidence": 0.52
+    },
+    {
+      "id": 126,
+      "change": "demolished",
+      "area_m2": 17.3,
+      "confidence": 0.5
+    },
+    {
+      "id": 26,
+      "change": "demolished",
+      "area_m2": 16.0,
+      "confidence": 0.54
+    },
+    {
+      "id": 42,
+      "change": "demolished",
+      "area_m2": 16.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 110,
+      "change": "demolished",
+      "area_m2": 16.0,
+      "confidence": 0.57
+    },
+    {
+      "id": 8,
+      "change": "new_building",
+      "area_m2": 15.4,
+      "confidence": 0.57
+    },
+    {
+      "id": 27,
+      "change": "demolished",
+      "area_m2": 15.4,
+      "confidence": 0.53
+    },
+    {
+      "id": 37,
+      "change": "demolished",
+      "area_m2": 15.4,
+      "confidence": 0.48
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 19,
+      "demolished_area_m2": 1870.7,
+      "new_building_count": 6,
+      "new_building_area_m2": 225.4,
+      "similar_percent": 31.0,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": "parts/part_1/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_1/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 26,
+      "demolished_area_m2": 3499.7,
+      "new_building_count": 15,
+      "new_building_area_m2": 1025.1,
+      "similar_percent": 34.9,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": "parts/part_2/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_2/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 3,
+      "row": 1,
+      "col": 3,
+      "no_data": false,
+      "demolished_count": 23,
+      "demolished_area_m2": 1243.9,
+      "new_building_count": 5,
+      "new_building_area_m2": 181.2,
+      "similar_percent": 43.5,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": "parts/part_3/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_3/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 8,
+      "demolished_area_m2": 1020.9,
+      "new_building_count": 17,
+      "new_building_area_m2": 1884.2,
+      "similar_percent": 38.2,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": "parts/part_4/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_4/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 5,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 14,
+      "demolished_area_m2": 1083.4,
+      "new_building_count": 9,
+      "new_building_area_m2": 405.1,
+      "similar_percent": 51.1,
+      "comparison": "parts/part_5/comparison.png",
+      "shapefile": "parts/part_5/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_5/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 6,
+      "row": 2,
+      "col": 3,
+      "no_data": false,
+      "demolished_count": 21,
+      "demolished_area_m2": 2380.3,
+      "new_building_count": 6,
+      "new_building_area_m2": 278.4,
+      "similar_percent": 56.9,
+      "comparison": "parts/part_6/comparison.png",
+      "shapefile": "parts/part_6/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_6/shapefile/changes_shapefile.zip"
+    }
+  ],
+  "files": {
+    "class_raster": "output/api_runs\\d1a14bca\\change_class.tif",
+    "geojson": "output/api_runs\\d1a14bca\\changes.geojson",
+    "shapefile": "output/api_runs\\d1a14bca\\shapefile\\changes.shp",
+    "shapefile_zip": "output/api_runs\\d1a14bca\\shapefile\\changes_shapefile.zip",
+    "difference": "output/api_runs\\d1a14bca\\difference.png",
+    "overlay": "output/api_runs\\d1a14bca\\overlay.png",
+    "montage": "output/api_runs\\d1a14bca\\top_changes.png",
+    "comparison": "output/api_runs\\d1a14bca\\comparison.png",
+    "parts_json": "output/api_runs\\d1a14bca\\parts.json"
+  }
+}

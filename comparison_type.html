@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Comparison - GIS Change Detection</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f6;
+  color: #1d2939;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 0 18px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #175cd3;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #667085;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.option {
+  background: #fff;
+  border: 1px solid #d6dde6;
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.option h2 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.option p {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 72px;
+}
+
+.symbol {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  border-radius: 14px;
+  color: #175cd3;
+  font-size: 32px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding: 13px;
+  border-radius: 8px;
+  background: #175cd3;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #1849a9;
+}
+
+.footer {
+  text-align: center;
+  color: #667085;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    margin-top: 24px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .option p {
+    min-height: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <a class="back" href="/">&larr; Dashboard</a>
+
+  <h1>NEW COMPARISON</h1>
+  <p class="subtitle">
+    Select the imagery source you want to use for building change detection.
+  </p>
+
+  <div class="options">
+
+    <section class="option">
+      <div class="symbol" aria-hidden="true">&#128247;</div>
+
+      <h2>Drone</h2>
+
+      <p>
+        Compare your existing drone images from two different years
+        using the current building change detection workflow.
+      </p>
+
+      <a class="btn" href="/ui">Continue with Drone</a>
+    </section>
+
+    <section class="option">
+      <div class="symbol" aria-hidden="true">&#127758;</div>
+
+      <h2>Satellite</h2>
+
+      <p>
+        Compare satellite imagery by year. Upload existing images
+        or use Google Earth Engine to retrieve imagery for your area.
+      </p>
+
+      <a class="btn" href="/ui/satellite">Continue with Satellite</a>
+    </section>
+
+  </div>
+
+  <p class="footer">
+    GIS AI Building Change Detection
+  </p>
+
+</div>
+</body>
+</html>

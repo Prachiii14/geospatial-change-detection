@@ -1,0 +1,126 @@
+{
+  "status": "success",
+  "sensor": "satellite",
+  "building_model": "spectral_index",
+  "confidence_method": "heuristic: mean change score of the region (robust z-score); not a calibrated probability",
+  "input_type": "georeferenced",
+  "notes": [
+    "Sentinel-2 pixels are 10 m. Individual houses cannot be seen; the polygons mark patches of at least 800 m2 where the built-up signal changed (new colonies, large sheds, cleared plots).",
+    "Bare / fallow land and built-up land look similar at this resolution, so check every polygon on the ground or on high-resolution imagery before using it."
+  ],
+  "warnings": [],
+  "gemini_verification": {
+    "enabled": false,
+    "status": "skipped",
+    "reason": "Not used for 10 m imagery: a house is smaller than one pixel, so a visual check is a guess."
+  },
+  "polygon_refine": {
+    "enabled": false,
+    "refined": 0,
+    "kept_rectangle": 0
+  },
+  "overlap": {
+    "overlap_fraction": 1.0,
+    "overlap_area_m2": 9000000.0,
+    "before_pixel_size_m": 10.0,
+    "after_pixel_size_m": 10.0
+  },
+  "coregistration_shift_px": [
+    0.0,
+    0.0
+  ],
+  "alignment": {
+    "method": "none (both images share one Earth Engine grid)",
+    "score": null
+  },
+  "spectral": {
+    "thresholds": {
+      "z_low": 2.5,
+      "z_high": 5.0,
+      "min_mean_z": 4.5,
+      "veg_ndvi_max": 0.35,
+      "water_mndwi_max": 0.1,
+      "min_area_m2": 800.0,
+      "max_area_m2": 250000.0,
+      "min_valid_obs": 2
+    },
+    "sigma": {
+      "built": 0.1145,
+      "veg": 0.0733,
+      "swir": 0.0162
+    },
+    "median_offset": {
+      "built": 0.0127,
+      "veg": 0.0118,
+      "swir": -0.0063
+    },
+    "image_size_px": [
+      300,
+      300
+    ]
+  },
+  "pixel_size_m": 10.0,
+  "similar_percent": 94.7,
+  "different_percent": 5.3,
+  "demolished_count": 2,
+  "demolished_area_m2": 3500.0,
+  "new_building_count": 1,
+  "new_building_area_m2": 5000.0,
+  "changes": [
+    {
+      "id": 1,
+      "change": "new_building",
+      "area_m2": 5000.0,
+      "confidence": 0.4
+    },
+    {
+      "id": 2,
+      "change": "demolished",
+      "area_m2": 2400.0,
+      "confidence": 0.39
+    },
+    {
+      "id": 3,
+      "change": "demolished",
+      "area_m2": 1100.0,
+      "confidence": 0.36
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 2,
+      "demolished_area_m2": 3500.0,
+      "new_building_count": 1,
+      "new_building_area_m2": 5000.0,
+      "similar_percent": 94.7,
+      "comparison": "comparison.png",
+      "shapefile": "shapefile/changes.shp",
+      "shapefile_zip": "shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.374131,
+        "width": 1.0,
+        "height": 0.625869
+      },
+      "grid_size": {
+        "w": 300,
+        "h": 300
+      }
+    }
+  ],
+  "files": {
+    "class_raster": "output/api_runs\\24b01b59\\change_class.tif",
+    "geojson": "output/api_runs\\24b01b59\\changes.geojson",
+    "shapefile": "output/api_runs\\24b01b59\\shapefile\\changes.shp",
+    "shapefile_zip": "output/api_runs\\24b01b59\\shapefile\\changes_shapefile.zip",
+    "difference": "output/api_runs\\24b01b59\\difference.png",
+    "overlay": "output/api_runs\\24b01b59\\overlay.png",
+    "montage": "output/api_runs\\24b01b59\\top_changes.png",
+    "comparison": "output/api_runs\\24b01b59\\comparison.png",
+    "parts_json": "output/api_runs\\24b01b59\\parts.json"
+  }
+}

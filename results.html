@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS Change Detection - Results</title>
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f6; color: #1d2939; }
+.wrap { max-width: 1200px; margin: 30px auto; padding: 0 16px; }
+h1 { text-align: center; font-size: 28px; margin: 0 0 8px; letter-spacing: 0.05em; }
+.meta { text-align: center; color: #667085; font-size: 14px; margin-bottom: 22px; }
+.back { display: inline-block; margin-bottom: 14px; color: #175cd3; font-weight: 600; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #fff; border: 1px solid #d6dde6; border-radius: 12px; padding: 22px; text-align: center; }
+.card .n { font-size: 44px; font-weight: bold; }
+.card .s { color: #667085; font-size: 13px; margin: 6px 0 16px; min-height: 18px; }
+.btn { display: inline-block; padding: 10px 18px; border: 0; border-radius: 8px; background: #175cd3; color: #fff; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #1849a9; }
+.btn.off { background: #98a2b3; pointer-events: none; }
+.panel { background: #fff; border: 1px solid #d6dde6; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.top h2 { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+.stat { background: #f8fafc; border: 1px solid #d6dde6; border-radius: 8px; padding: 10px; text-align: center; }
+.stat b { display: block; font-size: 22px; }
+.stat span { font-size: 12px; color: #667085; }
+img { max-width: 100%; border: 1px solid #d6dde6; border-radius: 8px; }
+.err { color: #b42318; font-weight: bold; }
+#polygon-map { width: 100%; }
+.image-stage { position:relative; width:100%; line-height:0; }
+.image-stage img { display:block; width:100%; height:auto; }
+.polygon-overlay { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.polygon-hit { cursor:pointer; stroke-width:2; vector-effect:non-scaling-stroke; }
+.polygon-hit:hover { fill-opacity:.55; stroke-width:4; }
+.property-popup { position:absolute; z-index:5; left:0; top:0; width:min(310px, calc(100% - 16px)); background:#fff; border:1px solid #98a2b3; border-radius:10px; box-shadow:0 8px 28px #0003; padding:12px 14px; line-height:1.4; font-size:13px; text-align:left; color:#1d2939; }
+.property-popup h3 { margin:0 0 6px; font-size:15px; display:flex; align-items:center; gap:8px; }
+.property-popup .dot { display:inline-block; width:12px; height:12px; border-radius:50%; flex:none; }
+.property-popup p { margin:4px 0; }
+.property-popup .arrow { position:absolute; width:12px; height:12px; background:#fff; border:1px solid #98a2b3; transform:rotate(45deg); }
+.property-popup .arrow.left   { left:-7px;  border-right:0; border-top:0; }
+.property-popup .arrow.right  { right:-7px; border-left:0;  border-bottom:0; }
+.property-popup .arrow.top    { top:-7px;   border-right:0; border-bottom:0; }
+.property-popup .arrow.bottom { bottom:-7px; border-left:0; border-top:0; }
+.popup-close { float:right; border:0; background:#e5e7eb; border-radius:5px; padding:3px 8px; cursor:pointer; margin-left:8px; }
+.property-popup label.f { display:block; margin-top:8px; font-weight:600; }
+.property-popup input[type=text] { width:100%; padding:7px; border:1px solid #cbd5e1; border-radius:5px; margin-top:3px; font-size:13px; }
+.property-popup .btn { margin-top:10px; width:100%; }
+.property-popup .row { display:flex; gap:6px; }
+.property-popup .row .btn { width:auto; flex:1; }
+.property-popup .message { margin-top:8px; white-space:normal; }
+.type-group { margin-top:8px; }
+.type-group > b { display:block; margin-bottom:3px; }
+.type-opt { display:flex; align-items:center; gap:7px; margin:3px 0; font-weight:600; cursor:pointer; }
+.type-opt input { margin:0; }
+.type-opt.off { cursor:default; pointer-events:none; }
+.type-hint { font-size:11px; color:#667085; margin-top:2px; }
+.badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:10px; margin-left:auto; }
+.badge.ok { background:#dcfce7; color:#166534; } .badge.no { background:#f2f4f7; color:#667085; }
+.polygon-hit { stroke-dasharray:7 4; }
+.polygon-hit.mapped { stroke-dasharray:none; stroke-width:3.5; fill-opacity:.42; }
+.polygon-hit.active { stroke:#111827 !important; stroke-width:4; stroke-dasharray:none; }
+.map-legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; }
+.legend-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; }
+.popup { min-width: 230px; font-size: 13px; }
+.popup h3 { margin: 0 0 8px; font-size: 16px; }
+.popup p { margin: 5px 0; }
+.popup label { display: block; margin-top: 8px; font-weight: 600; }
+.popup input { width: 100%; padding: 7px; border: 1px solid #cbd5e1; border-radius: 5px; margin-top: 3px; }
+.popup .btn { margin-top: 10px; width: 100%; }
+.popup .message { margin-top: 8px; white-space: normal; }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GIS CHANGE DETECTION</h1>
+  <div class="meta" id="meta"></div>
+  <div id="view"></div>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const run = q.get('run'), part = q.get('part'), folder = q.get('folder');
+const keep = folder ? '&folder=' + encodeURIComponent(folder) : '';
+const base = folder ? '/media/' + folder.split('/').map(encodeURIComponent).join('/') + '/'
+                    : '/results/' + encodeURIComponent(run || '') + '/';
+const view = document.getElementById('view');
+
+function el(parent, tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.append(e);
+  return e;
+}
+const getJSON = async f => { const r = await fetch(base + f); if (!r.ok) throw new Error(f); return r.json(); };
+function propertyQuery(polygonId) {
+  const params = new URLSearchParams({ polygon_id: String(polygonId) });
+  if (folder) params.set('folder', folder); else if (run) params.set('run_id', run);
+  return '/api/property?' + params.toString();
+}
+function isDemolished(change) {
+  const v = String(change || '').toLowerCase();
+  return v.includes('demol') || v.includes('old_building') || v.includes('old building');
+}
+function featureTitle(change) { return isDemolished(change) ? 'Old / Demolished Building' : 'New Building'; }
+
+const TYPE_LABEL = { demolished: 'Old / Demolished Building', new_building: 'New Building' };
+const TYPE_COLOR = { demolished: '#dc2626', new_building: '#2563eb' };
+const typeOf = change => isDemolished(change) ? 'demolished' : 'new_building';
+let popupCtx = null;      // { popup, stage, polyEl, props }
+
+function mk(parent, tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; }
+
+// Put the popup next to the clicked polygon (right, else left, else below, else above) with a pointer towards it.
+function placePopup() {
+  if (!popupCtx) return;
+  const { popup, stage, polyEl } = popupCtx;
+  const sr = stage.getBoundingClientRect(), pr = polyEl.getBoundingClientRect();
+  const box = { l: pr.left - sr.left, t: pr.top - sr.top, r: pr.right - sr.left, b: pr.bottom - sr.top };
+  const W = stage.clientWidth, H = stage.clientHeight, pw = popup.offsetWidth, ph = popup.offsetHeight, gap = 12, m = 6;
+  const cx = (box.l + box.r) / 2, cy = (box.t + box.b) / 2;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let side, left, top;
+  if (box.r + gap + pw <= W - m)      { side = 'right';  left = box.r + gap;  top = cy - ph / 2; }
+  else if (box.l - gap - pw >= m)     { side = 'left';   left = box.l - gap - pw; top = cy - ph / 2; }
+  else if (box.b + gap + ph <= H - m) { side = 'bottom'; top = box.b + gap;   left = cx - pw / 2; }
+  else                                { side = 'top';    top = box.t - gap - ph; left = cx - pw / 2; }
+  left = clamp(left, m, Math.max(m, W - pw - m)); top = clamp(top, m, Math.max(m, H - ph - m));
+  popup.style.left = left + 'px'; popup.style.top = top + 'px';
+  const arrow = popup.querySelector('.arrow');
+  if (arrow) {
+    arrow.className = 'arrow ' + (side === 'right' ? 'left' : side === 'left' ? 'right' : side === 'bottom' ? 'top' : 'bottom');
+    arrow.style.left = arrow.style.top = '';
+    if (side === 'right' || side === 'left') arrow.style.top = clamp(cy - top - 6, 12, ph - 24) + 'px';
+    else arrow.style.left = clamp(cx - left - 6, 12, pw - 24) + 'px';
+  }
+}
+function closePopup() {
+  if (!popupCtx) return;
+  popupCtx.polyEl.classList.remove('active'); popupCtx.popup.remove(); popupCtx = null;
+}
+window.addEventListener('resize', placePopup);
+
+function typeRadios(parent, selected, editable) {
+  const g = mk(parent, 'div', undefined, 'type-group'); mk(g, 'b', 'Type');
+  Object.keys(TYPE_LABEL).forEach(key => {
+    const l = mk(g, 'label', undefined, 'type-opt' + (editable ? '' : ' off'));
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'change_type'; r.value = key; r.checked = key === selected; if (!editable) { r.tabIndex = -1; r.addEventListener('click', e => e.preventDefault()); } l.append(r);
+    const dot = mk(l, 'span', undefined, 'dot'); dot.style.background = TYPE_COLOR[key];
+    mk(l, 'span', TYPE_LABEL[key]);
+  });
+  return g;
+}
+
+function openPolygonPopup(feature, polyEl) {
+  const props = feature.properties || {};
+  const stage = document.querySelector('.image-stage');
+  if (!stage) return;
+  closePopup();
+  const popup = document.createElement('div'); popup.className = 'property-popup'; popup.style.visibility = 'hidden'; stage.append(popup);
+  polyEl.classList.add('active');
+  popupCtx = { popup, stage, polyEl, props };
+  popup.addEventListener('click', ev => ev.stopPropagation());
+  const detected = typeOf(props.change);
+
+  function header(extra) {
+    const x = mk(popup, 'button', 'Close', 'popup-close'); x.type = 'button'; x.onclick = closePopup;
+    const h = mk(popup, 'h3'); const d = mk(h, 'span', undefined, 'dot'); d.style.background = TYPE_COLOR[detected]; mk(h, 'span', TYPE_LABEL[detected]);
+    if (extra) { const b = mk(h, 'span', extra.text, 'badge ' + extra.cls); }
+    mk(popup, 'p', 'Polygon ID: ' + props.id);
+    if (props.area_m2 != null) mk(popup, 'p', 'Area: ' + Number(props.area_m2).toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' m²');
+    if (props.confidence != null) mk(popup, 'p', 'Confidence: ' + Math.round(Number(props.confidence) * 100) + '%');
+  }
+  function finish() { mk(popup, 'span', undefined, 'arrow'); popup.style.visibility = 'visible'; placePopup(); }
+
+  function showView(data) {
+    popup.replaceChildren(); header(data.exists ? { text: 'Mapped', cls: 'ok' } : { text: 'Not mapped', cls: 'no' });
+    if (data.exists) {
+      mk(popup, 'p').append(Object.assign(document.createElement('b'), { textContent: 'Owner Name: ' }), document.createTextNode(data.owner_name));
+      mk(popup, 'p').append(Object.assign(document.createElement('b'), { textContent: 'Property Number: ' }), document.createTextNode(data.property_number));
+      typeRadios(popup, data.change_type || detected, false);
+      const e = mk(popup, 'button', 'Edit Property Details', 'btn'); e.type = 'button'; e.onclick = () => showForm(data);
+    } else {
+      mk(popup, 'p', 'This polygon is not linked to any property yet.');
+      const a = mk(popup, 'button', 'Add Property Details', 'btn'); a.type = 'button'; a.onclick = () => showForm(null);
+    }
+    finish();
+  }
+
+  function showForm(existing) {
+    popup.replaceChildren(); header();
+    const form = mk(popup, 'form');
+    const f1 = mk(form, 'label', 'Owner Name', 'f'); const owner = document.createElement('input'); owner.type = 'text'; owner.required = true; owner.maxLength = 200; owner.value = existing ? existing.owner_name : ''; f1.append(owner);
+    const f2 = mk(form, 'label', 'Property Number', 'f'); const num = document.createElement('input'); num.type = 'text'; num.required = true; num.maxLength = 100; num.value = existing ? existing.property_number : ''; f2.append(num);
+    typeRadios(form, (existing && existing.change_type) || detected, true);
+    mk(form, 'div', 'Pre-selected from the polygon colour. Change it only if the detector got it wrong.', 'type-hint');
+    const row = mk(form, 'div', undefined, 'row');
+    const save = mk(row, 'button', 'Save', 'btn'); save.type = 'submit';
+    const cancel = mk(row, 'button', 'Cancel', 'btn'); cancel.type = 'button'; cancel.style.background = '#667085'; cancel.onclick = load;
+    const msg = mk(form, 'p', undefined, 'message');
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault(); save.disabled = true; save.textContent = 'Saving…'; msg.textContent = '';
+      const chosen = (form.querySelector('input[name=change_type]:checked') || {}).value || detected;
+      const payload = { polygon_id: Number(props.id), owner_name: owner.value.trim(), property_number: num.value.trim(), change_type: chosen,
+        area_m2: props.area_m2 == null ? null : Number(props.area_m2) };
+      if (run) payload.run_id = run; if (folder) payload.folder = folder;
+      try {
+        const r = await fetch('/api/property', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await r.json(); if (!r.ok) throw new Error(data.message || 'Save failed');
+        polyEl.classList.add('mapped'); showView(data);
+      } catch (err) { msg.textContent = err.message; msg.className = 'message err'; save.disabled = false; save.textContent = 'Save'; placePopup(); }
+    });
+    finish(); owner.focus();
+  }
+
+  function load() {
+    popup.replaceChildren(); header(); mk(popup, 'p', 'Loading property details…', 'message'); finish();
+    fetch(propertyQuery(props.id)).then(async r => {
+      const data = await r.json(); if (!r.ok) throw new Error(data.message || 'Could not load property details');
+      if (!popupCtx || popupCtx.popup !== popup) return;
+      showView(data);
+    }).catch(err => {
+      if (!popupCtx || popupCtx.popup !== popup) return;
+      popup.replaceChildren(); header(); mk(popup, 'p', err.message + '. Make sure this run is saved in the database.', 'message err'); finish();
+    });
+  }
+  load();
+}
+let currentLayer = null;
+
+async function renderMap(box, imageUrl, partInfo) {
+  const panel = el(box, 'div', undefined, 'panel');
+  el(panel, 'h2', 'CHANGES ONLY — Click a polygon');
+  el(panel, 'p', 'Blue: New Building · Red: Old / Demolished Building. Solid outline = already mapped to a property, dashed = not mapped yet. Click a polygon to view or save its property details.');
+  const legend = el(panel, 'div', undefined, 'map-legend');
+  const red = el(legend, 'span'); red.innerHTML = '<span class="legend-dot" style="background:#dc2626"></span>Old / Demolished Building';
+  const blue = el(legend, 'span'); blue.innerHTML = '<span class="legend-dot" style="background:#2563eb"></span>New Building';
+  const stage = el(panel, 'div', undefined, 'image-stage'); stage.id='polygon-map';
+  const img = el(stage, 'img'); img.src=imageUrl; img.alt='Existing CHANGES ONLY comparison image';
+  try {
+    const geo = await getJSON('changes.geojson');
+    if (!geo.features || !geo.features.length) { el(panel, 'p', 'No polygon features were found in changes.geojson.', 'err'); return; }
+    // Map GeoJSON extent to the displayed image as a fallback. For pixel-perfect alignment,
+    // the detection output should provide pixel coordinates matching the CHANGES ONLY panel.
+    const all=[];
+    function collect(c) { if (Array.isArray(c) && typeof c[0]==='number' && typeof c[1]==='number') all.push(c); else if (Array.isArray(c)) c.forEach(collect); }
+    geo.features.forEach(f=>collect(f.geometry && f.geometry.coordinates));
+    if (!all.length) throw new Error('GeoJSON has no polygon coordinates');
+    const xs=all.map(c=>c[0]), ys=all.map(c=>c[1]);
+    const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+    const w=Math.max(1,maxX-minX), h=Math.max(1,maxY-minY);
+    const polyEls={}; stage.addEventListener('click',closePopup);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','polygon-overlay'); svg.setAttribute('viewBox','0 0 1000 1000'); svg.setAttribute('preserveAspectRatio','none'); stage.append(svg);
+    // Newer runs (satellite) store the CHANGES ONLY panel rectangle and each polygon in image-pixel
+    // coordinates, so the clickable polygons sit exactly on the picture. Older runs use the extent fallback.
+    const pn = partInfo && partInfo.panel, gs = partInfo && partInfo.grid_size;
+    if (pn && gs) {
+      svg.style.left = (pn.left * 100) + '%'; svg.style.top = (pn.top * 100) + '%';
+      svg.style.width = (pn.width * 100) + '%'; svg.style.height = (pn.height * 100) + '%';
+      svg.style.overflow = 'hidden';   // a polygon that crosses into the next part is clipped to this part
+    }
+    function addRing(ring, feature, pxRing) {
+      const pts = (pn && gs && pxRing)
+        ? pxRing.map(c=>`${((c[0]-(gs.x0||0))/gs.w)*1000},${((c[1]-(gs.y0||0))/gs.h)*1000}`).join(' ')
+        : ring.map(c=>`${((c[0]-minX)/w)*1000},${(1-(c[1]-minY)/h)*1000}`).join(' ');
+      const dem=isDemolished(feature.properties && feature.properties.change);
+      const poly=document.createElementNS('http://www.w3.org/2000/svg','polygon'); poly.setAttribute('points',pts); poly.setAttribute('class','polygon-hit'); poly.setAttribute('fill',dem?'#dc2626':'#2563eb'); poly.setAttribute('fill-opacity','.28'); poly.setAttribute('stroke',dem?'#dc2626':'#2563eb');
+      poly.addEventListener('click',ev=>{ ev.stopPropagation(); openPolygonPopup(feature,poly); }); const pid=feature.properties&&feature.properties.id; (polyEls[pid]=polyEls[pid]||[]).push(poly); svg.append(poly);
+    }
+    geo.features.forEach(feature=>{
+      const g=feature.geometry; if (!g) return;
+      if (g.type==='Polygon') g.coordinates.forEach((r,i)=>addRing(r,feature,feature.properties && feature.properties.px && feature.properties.px[i]));
+      else if (g.type==='MultiPolygon') g.coordinates.forEach(poly=>poly.forEach(r=>addRing(r,feature)));
+    });
+    // mark polygons that are already mapped to a property (solid thick outline; unmapped ones are dashed)
+    try {
+      const qs = folder ? 'folder=' + encodeURIComponent(folder) : 'run_id=' + encodeURIComponent(run || '');
+      const r = await fetch('/api/polygons?' + qs); if (r.ok) { const d = await r.json();
+        (d.polygons || []).forEach(g => { if (g.mapped) (polyEls[g.polygon_id] || []).forEach(e => e.classList.add('mapped')); }); }
+    } catch (e) { /* the map still works without the mapped markers */ }
+  } catch (e) { el(panel, 'p', 'Could not load changes.geojson: ' + e.message, 'err'); }
+}
+
+(async () => {
+  try {
+    const parts = (await getJSON('parts.json')).parts;
+    try {
+      const m = await getJSON('meta.json');
+      document.getElementById('meta').textContent =
+        [m.ulb && 'ULB: ' + m.ulb, m.ward && 'Ward: ' + m.ward, m.sensor && 'Source: ' + m.sensor,
+         m.centre && 'Location: ' + m.centre,
+         m.before_year && m.after_year && 'Previous ' + m.before_year + ' → Current ' + m.after_year]
+        .filter(Boolean).join('   |   ');
+    } catch (e) {}
+
+    if (!part) {
+      el(view, 'a', '← Dashboard', 'back').href = '/';
+      const grid = el(view, 'div', undefined, 'grid');
+      parts.forEach(p => {
+        const c = el(grid, 'div', undefined, 'card');
+        el(c, 'div', String(p.part), 'n');
+        el(c, 'div', p.no_data ? 'No data in this part' : 'Demolished: ' + p.demolished_count + ' · New: ' + p.new_building_count, 's');
+        const b = el(c, 'a', 'View', p.no_data ? 'btn off' : 'btn');
+        if (!p.no_data) b.href = '/ui/results?run=' + encodeURIComponent(run || '') + '&part=' + p.part + keep;
+      });
+      const note = el(view, 'div', undefined, 'panel');
+      el(note, 'p', 'Open a part to view the comparison image and interact with its building polygons.');
+    } else {
+      const p = parts.find(x => String(x.part) === part);
+      if (!p) throw new Error('part');
+      el(view, 'a', '← All parts', 'back').href = '/ui/results?run=' + encodeURIComponent(run || '') + keep;
+      const box = el(view, 'div', undefined, 'panel');
+      const top = el(box, 'div', undefined, 'top');
+      el(top, 'h2', 'Part ' + p.part);
+      if (p.shapefile_zip) {
+        const d = el(top, 'a', 'Download shapefile (Part ' + p.part + ')', 'btn');
+        d.href = base + p.shapefile_zip; d.download = 'part_' + p.part + '_changes_shapefile.zip';
+      } else el(top, 'span', 'No changes in this part, so there is no shapefile.', 's');
+      if (p.no_data) { el(box, 'p', 'No data in this part.'); }
+      else {
+        const st = el(box, 'div', undefined, 'stats');
+        [[p.demolished_count + ' (' + Math.round(p.demolished_area_m2) + ' m²)', 'Demolished'],
+         [p.new_building_count + ' (' + Math.round(p.new_building_area_m2) + ' m²)', 'New buildings']].forEach(([v, l]) => {
+          const s = el(st, 'div', undefined, 'stat'); el(s, 'b', v); el(s, 'span', l);
+        });
+        const imageUrl = base + p.comparison;
+        const preview = el(box, 'img'); preview.src = imageUrl; preview.alt = 'Previous / Current - part ' + p.part;
+        preview.style.display = 'none';
+      }
+      if (!p.no_data) await renderMap(view, base + p.comparison, p);
+    }
+  } catch (e) {
+    el(view, 'p', 'Could not load these results. Run the comparison again from the first page.', 'err');
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

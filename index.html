@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS Change Detection</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f6; color: #1d2939; }
+.wrap { max-width: 1100px; margin: 30px auto; padding: 0 16px; }
+h1 { text-align: center; font-size: 28px; margin: 0 0 24px; letter-spacing: 0.05em; }
+form { background: #fff; border: 1px solid #d6dde6; border-radius: 12px; padding: 22px; }
+.top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-bottom: 24px; }
+label { display: block; font-size: 14px; font-weight: 600; }
+input[type="text"], select, input[type="file"] {
+  display: block; width: 100%; margin-top: 7px; padding: 10px;
+  border: 1px solid #b8c2cf; border-radius: 7px; background: #fff; font-size: 14px;
+}
+.source-selection {
+  display: flex; justify-content: center; align-items: center; gap: 32px;
+  margin: 8px 0 22px; padding: 12px; background: #f8fafc;
+  border: 1px solid #d6dde6; border-radius: 8px;
+}
+.source-selection label { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+.source-selection input { margin: 0; }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+.image-panel { border: 1px solid #d6dde6; border-radius: 10px; padding: 18px; background: #f8fafc; min-width: 0; }
+.image-panel h2 { text-align: center; font-size: 18px; margin: 0 0 20px; }
+.back { display: inline-block; margin-bottom: 12px; color: #175cd3; font-weight: 600; text-decoration: none; }
+.hint { color: #667085; font-size: 13px; margin: 14px 0; line-height: 1.5; }
+button { display: block; width: 100%; padding: 13px; margin-top: 20px; border: none; border-radius: 8px;
+  background: #175cd3; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:hover { background: #1849a9; }
+button:disabled { background: #98a2b3; cursor: wait; }
+#msg { margin-top: 16px; font-size: 14px; overflow-wrap: anywhere; }
+.err { color: #b42318; font-weight: bold; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.stat { background: #f8fafc; border: 1px solid #d6dde6; border-radius: 8px; padding: 10px; text-align: center; }
+.stat b { display: block; font-size: 22px; }
+.stat span { font-size: 12px; color: #667085; }
+.warn { background: #fffaeb; border: 1px solid #fedf89; color: #93370d; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.note { color: #667085; font-size: 13px; margin: 6px 0; }
+#msg img { max-width: 100%; border: 1px solid #d6dde6; border-radius: 8px; margin-top: 10px; }
+.links a { display: inline-block; margin: 8px 16px 0 0; font-weight: 600; color: #175cd3; }
+@media (max-width: 760px) { .comparison { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .top-grid { grid-template-columns: 1fr; }
+  .source-selection { gap: 22px; }
+  .wrap { margin-top: 20px; }
+  form { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; Dashboard</a>
+  <h1>GIS CHANGE DETECTION</h1>
+  <form id="f" novalidate>
+
+    <div class="top-grid">
+      <label>ULB <input type="text" id="ulb" placeholder="e.g. Ranchi Municipal Corporation"></label>
+      <label>Previous Year <select id="by"></select></label>
+      <label>Ward <input type="text" id="ward" placeholder="e.g. Ward 12"></label>
+      <label>Current Year <select id="ay"></select></label>
+    </div>
+
+    <div class="source-selection">
+      <label><input type="radio" name="src" value="drone" checked> Drone</label>
+      <label><input type="radio" name="src" value="satellite"> Satellite</label>
+    </div>
+
+    <div class="comparison">
+      <section class="image-panel">
+        <h2>Previous</h2>
+        <label>Previous Image <input type="file" id="bf" accept=".ecw,.tif,.tiff,.jpg,.jpeg,.png"></label>
+        <p class="hint">Select the older image.</p>
+      </section>
+      <section class="image-panel">
+        <h2>Current</h2>
+        <label>Current Image <input type="file" id="af" accept=".ecw,.tif,.tiff,.jpg,.jpeg,.png"></label>
+        <p class="hint">Select the newer image.</p>
+      </section>
+    </div>
+
+    <label>Metres per pixel (optional, for JPG / PNG screenshots)
+      <input type="text" id="mpp" placeholder="e.g. 0.8   (from the scale bar: 200 m / 260 px = 0.77)">
+    </label>
+
+    <label>Location of the middle of the picture (latitude, longitude) - needed to place the shapefile on the real map
+      <input type="text" id="centre" placeholder="e.g. 24.6005, 80.8322   (latitude first)">
+    </label>
+    <p class="hint">In Google Earth Pro, put the mouse in the middle of the view and read the numbers at the bottom
+      (Tools &gt; Options &gt; 3D View &gt; Show Lat/Long = Decimal Degrees). Without it the result is not placed on the real map.</p>
+
+    <p class="hint" id="hint"></p>
+    <button type="submit" id="go">Submit</button>
+    <div id="msg" aria-live="polite"></div>
+  </form>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const thisYear = new Date().getFullYear();
+
+for (const id of ['by', 'ay']) {
+  const select = $(id);
+  select.add(new Option('Select year', ''));
+  for (let year = thisYear; year >= 2005; year--) select.add(new Option(String(year), String(year)));
+}
+
+const source = () => document.querySelector('input[name="src"]:checked').value;
+function updateHint() {
+  $('hint').textContent = source() === 'satellite'
+    ? 'Satellite selected: upload the Previous and Current satellite images (GeoTIFF, JPG or PNG).'
+    : 'Drone selected: upload the Previous and Current drone images (ECW or GeoTIFF).';
+}
+document.querySelectorAll('input[name="src"]').forEach(r => r.addEventListener('change', updateHint));
+updateHint();
+
+$('f').addEventListener('submit', async event => {
+  event.preventDefault();
+  const msg = $('msg');
+  const fail = message => { msg.className = 'err'; msg.textContent = message; };
+  msg.className = '';
+  msg.replaceChildren();
+
+  if (!$('ulb').value.trim()) return fail('Please enter the ULB.');
+  if (!$('ward').value.trim()) return fail('Please enter the Ward.');
+  if (!$('by').value || !$('ay').value) return fail('Please select both Previous Year and Current Year.');
+  if (Number($('ay').value) <= Number($('by').value)) return fail('Current Year must be later than Previous Year.');
+  const beforeFile = $('bf').files[0], afterFile = $('af').files[0];
+  if (!beforeFile || !afterFile) return fail('Please choose both Previous and Current image files.');
+
+  const fd = new FormData();
+  fd.append('before', beforeFile);
+  fd.append('after', afterFile);
+  const centre = $('centre').value.trim();
+  if (centre) fd.append('centre', centre);
+  const mpp = $('mpp').value.trim();
+  if (mpp) {
+    if (!(Number(mpp) > 0)) return fail('Metres per pixel must be a number above 0, for example 0.8.');
+    fd.append('pixel_size_m', mpp);
+  }
+  fd.append('sensor', source());
+  fd.append('ulb', $('ulb').value.trim());
+  fd.append('ward', $('ward').value.trim());
+  fd.append('before_year', $('by').value);
+  fd.append('after_year', $('ay').value);
+
+  const btn = $('go');
+  btn.disabled = true;
+  btn.textContent = 'Working... this can take a minute or two';
+  try {
+    const r = await fetch('/detect-change', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!r.ok) {
+      return fail(j.message || JSON.stringify(j.detail || j));
+    }
+    location.href = '/ui/results?run=' + j.run_id;
+  } catch (e) {
+    fail('Could not reach the server. Is it running? Open this page from http://127.0.0.1:8000/ui');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 1,
+      "demolished_area_m2": 350.8,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 98.5,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": "parts/part_1/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_1/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 100.0,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null
+    },
+    {
+      "part": 3,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 2,
+      "demolished_area_m2": 1711.0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 92.5,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": "parts/part_3/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_3/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 2,
+      "demolished_area_m2": 1382.3,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 93.7,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": "parts/part_4/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_4/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 5,
+      "row": 3,
+      "col": 1,
+      "no_data": false,
+      "demolished_count": 3,
+      "demolished_area_m2": 1114.7,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 95.6,
+      "comparison": "parts/part_5/comparison.png",
+      "shapefile": "parts/part_5/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_5/shapefile/changes_shapefile.zip"
+    },
+    {
+      "part": 6,
+      "row": 3,
+      "col": 2,
+      "no_data": false,
+      "demolished_count": 1,
+      "demolished_area_m2": 729.9,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 95.0,
+      "comparison": "parts/part_6/comparison.png",
+      "shapefile": "parts/part_6/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_6/shapefile/changes_shapefile.zip"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "Esri World Imagery Wayback",
+  "ulb": "Gumla Nagar Parishad",
+  "ward": "2",
+  "before_year": 2020,
+  "after_year": 2026,
+  "sensor": "satellite",
+  "latitude": 23.0535,
+  "longitude": 84.5365,
+  "area_km": 1.0,
+  "pixel_size_m": 1.099,
+  "before_release": "2020-02-20",
+  "after_release": "2026-02-26",
+  "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery Wayback)"
+}

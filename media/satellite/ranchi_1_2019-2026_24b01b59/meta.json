@@ -1,0 +1,27 @@
+{
+  "source": "Google Earth Engine",
+  "ulb": "ranchi",
+  "ward": "1",
+  "before_year": 2019,
+  "after_year": 2026,
+  "sensor": "satellite",
+  "latitude": 23.3922,
+  "longitude": 85.3138,
+  "area_km": 3.0,
+  "pixel_size_m": 10.0,
+  "season": "winter",
+  "before_window": {
+    "start": "2018-11-01",
+    "end_exclusive": "2019-03-01",
+    "label": "winter 2019",
+    "incomplete": false
+  },
+  "after_window": {
+    "start": "2025-11-01",
+    "end_exclusive": "2026-03-01",
+    "label": "winter 2026",
+    "incomplete": false
+  },
+  "before_scenes": 20,
+  "after_scenes": 29
+}

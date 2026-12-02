@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-python
+numpy
+rasterio
+pyshp
+psycopg2-binary
+# optional: only needed to read shapefile / GeoPackage polygons (GeoJSON works without it)
+# geopandas
+scikit-image
+google-genai
+requests

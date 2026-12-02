@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS Change Detection - Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f6; color: #1d2939; }
+.wrap { max-width: 1100px; margin: 30px auto; padding: 0 16px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: 0.05em; }
+.btn { display: inline-block; padding: 9px 22px; border-radius: 8px; background: #175cd3; color: #fff;
+  font-size: 14px; font-weight: bold; text-decoration: none; }
+.btn:hover { background: #1849a9; }
+.panel { background: #fff; border: 1px solid #d6dde6; border-radius: 12px; padding: 8px 20px 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #e4e9f0; font-size: 14px; }
+th { color: #475467; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+#note { padding: 18px 4px 0; color: #667085; font-size: 14px; }
+.err { color: #b42318; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>GIS CHANGE DETECTION</h1>
+    <a class="btn" href="/ui/new-comparison">+ New comparison</a>
+  </div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>ULB</th><th>Ward</th><th>View</th><th>Previous Year</th><th>Current Year</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="note">Loading...</div>
+  </div>
+</div>
+<script>
+const rows = document.getElementById('rows'), note = document.getElementById('note');
+(async () => {
+  try {
+    const r = await fetch('/api/runs');
+    const j = await r.json();
+    if (!r.ok) { note.className = 'err'; note.textContent = j.message || 'Could not load the list.'; return; }
+    note.textContent = j.length ? '' : 'No comparisons yet. Click "+ New comparison" to start.';
+    j.forEach(x => {
+      const tr = document.createElement('tr');
+      const cell = t => { const td = document.createElement('td'); td.textContent = t == null ? '' : String(t); tr.append(td); return td; };
+      cell(x.ulb); cell(x.ward);
+      const td = cell('');
+      const a = document.createElement('a');
+      a.className = 'btn'; a.textContent = 'View';
+      a.href = '/ui/results?run=' + encodeURIComponent(x.run_id) + '&folder=' + encodeURIComponent(x.media_folder);
+      td.append(a);
+      cell(x.before_year); cell(x.after_year);
+      rows.append(tr);
+    });
+  } catch (e) {
+    note.className = 'err';
+    note.textContent = 'Could not reach the server.';
+  }
+})();
+</script>
+</body>
+</html>

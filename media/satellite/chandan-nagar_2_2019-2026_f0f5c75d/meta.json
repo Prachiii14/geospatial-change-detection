@@ -1,0 +1,15 @@
+{
+  "source": "Esri World Imagery Wayback",
+  "ulb": "Chandan Nagar",
+  "ward": "2",
+  "before_year": 2019,
+  "after_year": 2026,
+  "sensor": "satellite",
+  "latitude": 22.7128,
+  "longitude": 75.8208,
+  "area_km": 1.0,
+  "pixel_size_m": 0.551,
+  "before_release": "2019-02-21",
+  "after_release": "2026-02-26",
+  "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery Wayback)"
+}

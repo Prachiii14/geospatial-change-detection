@@ -1,0 +1,321 @@
+{
+  "grid": {
+    "rows": 4,
+    "cols": 3,
+    "mode": "auto"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "row": 1,
+      "col": 1,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 4,
+        "y0": 5
+      },
+      "demolished_count": 1,
+      "demolished_area_m2": 75.9,
+      "new_building_count": 3,
+      "new_building_area_m2": 171.8,
+      "similar_percent": 28.9,
+      "comparison": "parts/part_1/comparison.png",
+      "shapefile": "parts/part_1/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_1/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 2,
+      "row": 1,
+      "col": 2,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 610,
+        "y0": 5
+      },
+      "demolished_count": 1,
+      "demolished_area_m2": 340.5,
+      "new_building_count": 1,
+      "new_building_area_m2": 35.4,
+      "similar_percent": 28.7,
+      "comparison": "parts/part_2/comparison.png",
+      "shapefile": "parts/part_2/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_2/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 3,
+      "row": 1,
+      "col": 3,
+      "no_data": false,
+      "grid_size": {
+        "w": 607,
+        "h": 452,
+        "x0": 1216,
+        "y0": 5
+      },
+      "demolished_count": 1,
+      "demolished_area_m2": 179.2,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 30.1,
+      "comparison": "parts/part_3/comparison.png",
+      "shapefile": "parts/part_3/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_3/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358402,
+        "width": 1.0,
+        "height": 0.641598
+      }
+    },
+    {
+      "part": 4,
+      "row": 2,
+      "col": 1,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 4,
+        "y0": 457
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 26.5,
+      "comparison": "parts/part_4/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null,
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 5,
+      "row": 2,
+      "col": 2,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 610,
+        "y0": 457
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 122.6,
+      "similar_percent": 27.4,
+      "comparison": "parts/part_5/comparison.png",
+      "shapefile": "parts/part_5/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_5/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 6,
+      "row": 2,
+      "col": 3,
+      "no_data": false,
+      "grid_size": {
+        "w": 607,
+        "h": 452,
+        "x0": 1216,
+        "y0": 457
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 30.5,
+      "comparison": "parts/part_6/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null,
+      "panel": {
+        "left": 0.0,
+        "top": 0.358402,
+        "width": 1.0,
+        "height": 0.641598
+      }
+    },
+    {
+      "part": 7,
+      "row": 3,
+      "col": 1,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 4,
+        "y0": 909
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 3,
+      "new_building_area_m2": 539.5,
+      "similar_percent": 29.5,
+      "comparison": "parts/part_7/comparison.png",
+      "shapefile": "parts/part_7/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_7/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 8,
+      "row": 3,
+      "col": 2,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 610,
+        "y0": 909
+      },
+      "demolished_count": 1,
+      "demolished_area_m2": 209.4,
+      "new_building_count": 8,
+      "new_building_area_m2": 560.7,
+      "similar_percent": 28.0,
+      "comparison": "parts/part_8/comparison.png",
+      "shapefile": "parts/part_8/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_8/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 9,
+      "row": 3,
+      "col": 3,
+      "no_data": false,
+      "grid_size": {
+        "w": 607,
+        "h": 452,
+        "x0": 1216,
+        "y0": 909
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 1,
+      "new_building_area_m2": 112.0,
+      "similar_percent": 29.9,
+      "comparison": "parts/part_9/comparison.png",
+      "shapefile": "parts/part_9/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_9/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358402,
+        "width": 1.0,
+        "height": 0.641598
+      }
+    },
+    {
+      "part": 10,
+      "row": 4,
+      "col": 1,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 4,
+        "y0": 1361
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 4,
+      "new_building_area_m2": 818.0,
+      "similar_percent": 31.6,
+      "comparison": "parts/part_10/comparison.png",
+      "shapefile": "parts/part_10/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_10/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 11,
+      "row": 4,
+      "col": 2,
+      "no_data": false,
+      "grid_size": {
+        "w": 606,
+        "h": 452,
+        "x0": 610,
+        "y0": 1361
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 3,
+      "new_building_area_m2": 469.3,
+      "similar_percent": 27.1,
+      "comparison": "parts/part_11/comparison.png",
+      "shapefile": "parts/part_11/shapefile/changes.shp",
+      "shapefile_zip": "parts/part_11/shapefile/changes_shapefile.zip",
+      "panel": {
+        "left": 0.0,
+        "top": 0.358232,
+        "width": 1.0,
+        "height": 0.641768
+      }
+    },
+    {
+      "part": 12,
+      "row": 4,
+      "col": 3,
+      "no_data": false,
+      "grid_size": {
+        "w": 607,
+        "h": 452,
+        "x0": 1216,
+        "y0": 1361
+      },
+      "demolished_count": 0,
+      "demolished_area_m2": 0,
+      "new_building_count": 0,
+      "new_building_area_m2": 0,
+      "similar_percent": 32.9,
+      "comparison": "parts/part_12/comparison.png",
+      "shapefile": null,
+      "shapefile_zip": null,
+      "panel": {
+        "left": 0.0,
+        "top": 0.358402,
+        "width": 1.0,
+        "height": 0.641598
+      }
+    }
+  ]
+}

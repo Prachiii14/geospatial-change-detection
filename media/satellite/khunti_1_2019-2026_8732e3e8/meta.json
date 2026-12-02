@@ -1,0 +1,129 @@
+{
+  "source": "Google Earth Engine",
+  "dataset": "COPERNICUS/S2_SR_HARMONIZED",
+  "ulb": "khunti",
+  "ward": "1",
+  "before_year": 2019,
+  "after_year": 2026,
+  "sensor": "satellite",
+  "latitude": 23.072,
+  "longitude": 85.2802,
+  "area_km": 3.0,
+  "cloud_percentage": 60.0,
+  "pixel_size_m": 10.0,
+  "season": "winter",
+  "before_window": {
+    "start": "2018-11-01",
+    "end_exclusive": "2019-03-01",
+    "label": "winter 2019",
+    "incomplete": false
+  },
+  "after_window": {
+    "start": "2025-11-01",
+    "end_exclusive": "2026-03-01",
+    "label": "winter 2026",
+    "incomplete": false
+  },
+  "before_scenes": 20,
+  "after_scenes": 29,
+  "before_download": {
+    "status": "success",
+    "year": 2019,
+    "season": "winter",
+    "window": {
+      "start": "2018-11-01",
+      "end_exclusive": "2019-03-01",
+      "label": "winter 2019",
+      "incomplete": false
+    },
+    "image_count": 20,
+    "crs": "EPSG:32645",
+    "utm_box": [
+      322330,
+      2551030,
+      325330,
+      2554030
+    ],
+    "bands": [
+      "B2",
+      "B3",
+      "B4",
+      "B8",
+      "B11",
+      "N"
+    ],
+    "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+    "file_size_bytes": 741620,
+    "tile_metadata": {
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\before_2019.tif",
+      "tile_count": 1,
+      "tile_rows": 1,
+      "tile_cols": 1,
+      "tile_size_m": 4000,
+      "pixel_size_m": 10,
+      "crs": "EPSG:32645",
+      "width": 300,
+      "height": 300,
+      "band_count": 6,
+      "file_size_bytes": 741620,
+      "bounds": [
+        322330.0,
+        2551030.0,
+        325330.0,
+        2554030.0
+      ]
+    },
+    "warnings": [],
+    "message": "Sentinel-2 composite downloaded locally using tiled download."
+  },
+  "after_download": {
+    "status": "success",
+    "year": 2026,
+    "season": "winter",
+    "window": {
+      "start": "2025-11-01",
+      "end_exclusive": "2026-03-01",
+      "label": "winter 2026",
+      "incomplete": false
+    },
+    "image_count": 29,
+    "crs": "EPSG:32645",
+    "utm_box": [
+      322330,
+      2551030,
+      325330,
+      2554030
+    ],
+    "bands": [
+      "B2",
+      "B3",
+      "B4",
+      "B8",
+      "B11",
+      "N"
+    ],
+    "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+    "file_size_bytes": 744697,
+    "tile_metadata": {
+      "output_path": "C:\\Users\\Welcome\\gis_ai_change_detection\\output\\api_runs\\8732e3e8\\_gee_inputs\\after_2026.tif",
+      "tile_count": 1,
+      "tile_rows": 1,
+      "tile_cols": 1,
+      "tile_size_m": 4000,
+      "pixel_size_m": 10,
+      "crs": "EPSG:32645",
+      "width": 300,
+      "height": 300,
+      "band_count": 6,
+      "file_size_bytes": 744697,
+      "bounds": [
+        322330.0,
+        2551030.0,
+        325330.0,
+        2554030.0
+      ]
+    },
+    "warnings": [],
+    "message": "Sentinel-2 composite downloaded locally using tiled download."
+  }
+}
